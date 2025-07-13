@@ -11,6 +11,10 @@ import BatteryComponent from '@/components/solar/BatteryComponent';
 import InverterComponent from '@/components/solar/InverterComponent';
 import ChargeControllerComponent from '@/components/solar/ChargeControllerComponent';
 import WireComponent from '@/components/solar/WireComponent';
+import LoadComponent from '@/components/solar/LoadComponent';
+import CombinerBoxComponent from '@/components/solar/CombinerBoxComponent';
+import FuseComponent from '@/components/solar/FuseComponent';
+import BreakerComponent from '@/components/solar/BreakerComponent';
 import ComponentSpecForm from '@/components/forms/ComponentSpecForm';
 
 interface WorkspaceProps {
@@ -298,6 +302,14 @@ const Workspace: React.FC<WorkspaceProps> = ({ selectedTool, viewMode, isSimulat
         return <InverterComponent key={comp.id} {...commonProps} powerOutput={isSimulating ? 1200 : 0} />;
       case 'charge-controller':
         return <ChargeControllerComponent key={comp.id} {...commonProps} chargingPower={isSimulating ? 400 : 0} />;
+      case 'appliance':
+        return <LoadComponent key={comp.id} {...commonProps} powerConsumption={isSimulating ? 800 : 0} />;
+      case 'combiner-box':
+        return <CombinerBoxComponent key={comp.id} {...commonProps} />;
+      case 'fuse':
+        return <FuseComponent key={comp.id} {...commonProps} />;
+      case 'breaker':
+        return <BreakerComponent key={comp.id} {...commonProps} />;
       default:
         return (
           <div

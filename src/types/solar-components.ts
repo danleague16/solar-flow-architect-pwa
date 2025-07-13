@@ -58,7 +58,12 @@ export type ComponentSubType =
   | 'battery-cable'
   | 'ac-cable'
   | 'ground-wire'
-  | 'mc4-connector';
+  | 'mc4-connector'
+  // Load Types
+  | 'ac-load'
+  | 'dc-load'
+  | 'resistive-load'
+  | 'motor-load';
 
 export type ComponentStatus = 
   | 'active' 
@@ -66,6 +71,7 @@ export type ComponentStatus =
   | 'generating' 
   | 'charging' 
   | 'discharging' 
+  | 'consuming'
   | 'error'
   | 'standby'
   | 'overload'
