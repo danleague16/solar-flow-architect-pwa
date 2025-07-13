@@ -9,6 +9,9 @@ import Workspace from '@/components/Workspace';
 import LeftSidebar from '@/components/LeftSidebar';
 import RightSidebar from '@/components/RightSidebar';
 import LoadCalculator from '@/components/LoadCalculator';
+import { LocationPicker } from '@/components/LocationPicker';
+import { SolarResourceDataComponent } from '@/components/SolarResourceData';
+import { SystemPerformanceAnalyzer } from '@/components/SystemPerformanceAnalyzer';
 import { 
   Play, Square, Sun, Moon, Settings, 
   Maximize2, Minimize2, Save, Bell 
@@ -22,6 +25,13 @@ const Index = () => {
   const [isSimulating, setIsSimulating] = useState(false);
   const [isLoadCalculatorOpen, setIsLoadCalculatorOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+
+  // NREL Analysis Tools State
+  const [selectedLocation, setSelectedLocation] = useState(null);
+  const [solarResourceData, setSolarResourceData] = useState(null);
+  const [showLocationPicker, setShowLocationPicker] = useState(false);
+  const [showSolarResource, setShowSolarResource] = useState(false);
+  const [showPerformanceAnalysis, setShowPerformanceAnalysis] = useState(false);
 
   // Simulation data
   const [simulationData, setSimulationData] = useState({
@@ -86,6 +96,37 @@ const Index = () => {
           title: "Project Saved",
           description: "Your solar system design has been saved successfully.",
         });
+        break;
+      case 'location-picker':
+        setShowLocationPicker(true);
+        setShowSolarResource(false);
+        setShowPerformanceAnalysis(false);
+        break;
+      case 'solar-resource':
+        if (selectedLocation) {
+          setShowSolarResource(true);
+          setShowLocationPicker(false);
+          setShowPerformanceAnalysis(false);
+        } else {
+          toast({
+            title: "Location Required",
+            description: "Please set a location first using the Location Picker.",
+            variant: "destructive"
+          });
+        }
+        break;
+      case 'performance-analysis':
+        if (selectedLocation) {
+          setShowPerformanceAnalysis(true);
+          setShowLocationPicker(false);
+          setShowSolarResource(false);
+        } else {
+          toast({
+            title: "Location Required",
+            description: "Please set a location first using the Location Picker.",
+            variant: "destructive"
+          });
+        }
         break;
       default:
         break;
@@ -214,6 +255,68 @@ const Index = () => {
         isOpen={isLoadCalculatorOpen}
         onClose={() => setIsLoadCalculatorOpen(false)}
       />
+
+      {/* NREL Analysis Tools Modals */}
+      {showLocationPicker && (
+        <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="max-w-md w-full">
+            <LocationPicker 
+              onLocationSelect={(location) => {
+                setSelectedLocation(location);
+                setShowLocationPicker(false);
+                toast({
+                  title: "Location Set",
+                  description: `Location set to ${location.address}`,
+                });
+              }}
+              selectedLocation={selectedLocation}
+            />
+            <Button 
+              variant="outline" 
+              onClick={() => setShowLocationPicker(false)}
+              className="w-full mt-4"
+            >
+              Close
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {showSolarResource && (
+        <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="max-w-lg w-full max-h-[90vh] overflow-y-auto">
+            <SolarResourceDataComponent 
+              location={selectedLocation}
+              onDataUpdate={setSolarResourceData}
+            />
+            <Button 
+              variant="outline" 
+              onClick={() => setShowSolarResource(false)}
+              className="w-full mt-4"
+            >
+              Close
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {showPerformanceAnalysis && (
+        <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <SystemPerformanceAnalyzer 
+              location={selectedLocation}
+              totalSystemCapacity={5.0}
+            />
+            <Button 
+              variant="outline" 
+              onClick={() => setShowPerformanceAnalysis(false)}
+              className="w-full mt-4"
+            >
+              Close
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

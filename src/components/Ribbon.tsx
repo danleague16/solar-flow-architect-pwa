@@ -7,7 +7,8 @@ import {
   Home, Zap, Settings, BarChart3, FileText, Download,
   Plus, Copy, Save, FolderOpen, Calculator, Sun,
   Battery, Cpu, Cable, Eye, Play, Square,
-  Grid3X3, Layers, Move, RotateCcw, ZoomIn, ZoomOut
+  Grid3X3, Layers, Move, RotateCcw, ZoomIn, ZoomOut,
+  MapPin, TrendingUp
 } from 'lucide-react';
 
 interface RibbonProps {
@@ -152,15 +153,31 @@ const Ribbon: React.FC<RibbonProps> = ({ activeTab, onTabChange, onToolSelect })
         return (
           <div className="flex items-center gap-6 p-2">
             <div className="flex flex-col items-center gap-1">
-              <div className="text-xs text-muted-foreground mb-1">Charts</div>
+              <div className="text-xs text-muted-foreground mb-1">Location</div>
               <div className="flex gap-1">
+                <Button variant="ghost" size="sm" className="ribbon-group" onClick={() => onToolSelect('location-picker')}>
+                  <MapPin className="h-4 w-4" />
+                  <span className="text-xs">Set Location</span>
+                </Button>
+                <Button variant="ghost" size="sm" className="ribbon-group" onClick={() => onToolSelect('solar-resource')}>
+                  <Sun className="h-4 w-4" />
+                  <span className="text-xs">Solar Data</span>
+                </Button>
+              </div>
+            </div>
+            
+            <Separator orientation="vertical" className="h-12" />
+            
+            <div className="flex flex-col items-center gap-1">
+              <div className="text-xs text-muted-foreground mb-1">Performance</div>
+              <div className="flex gap-1">
+                <Button variant="ghost" size="sm" className="ribbon-group" onClick={() => onToolSelect('performance-analysis')}>
+                  <TrendingUp className="h-4 w-4" />
+                  <span className="text-xs">NREL Analysis</span>
+                </Button>
                 <Button variant="ghost" size="sm" className="ribbon-group" onClick={() => onToolSelect('energy-flow')}>
                   <BarChart3 className="h-4 w-4" />
                   <span className="text-xs">Energy Flow</span>
-                </Button>
-                <Button variant="ghost" size="sm" className="ribbon-group" onClick={() => onToolSelect('efficiency')}>
-                  <Eye className="h-4 w-4" />
-                  <span className="text-xs">Efficiency</span>
                 </Button>
               </div>
             </div>

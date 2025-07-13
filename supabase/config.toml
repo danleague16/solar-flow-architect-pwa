@@ -1,1 +1,7 @@
 project_id = "cafhggpxjcmrkdoghllu"
+
+[functions.nrel-solar-resource]
+verify_jwt = false
+
+[functions.nrel-pvwatts]
+verify_jwt = false
