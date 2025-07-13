@@ -3,24 +3,35 @@ import React, { useState, useRef } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { ZoomIn, ZoomOut, Move, RotateCw, Grid3X3 } from 'lucide-react';
-import { SolarComponent } from '@/types/solar-components';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { ZoomIn, ZoomOut, Move, RotateCw, Grid3X3, Settings, Cable } from 'lucide-react';
+import { SolarComponent, WireConnection, ComponentFormData } from '@/types/solar-components';
 import SolarPanelComponent from '@/components/solar/SolarPanelComponent';
 import BatteryComponent from '@/components/solar/BatteryComponent';
 import InverterComponent from '@/components/solar/InverterComponent';
+import ChargeControllerComponent from '@/components/solar/ChargeControllerComponent';
+import WireComponent from '@/components/solar/WireComponent';
+import ComponentSpecForm from '@/components/forms/ComponentSpecForm';
 
 interface WorkspaceProps {
   selectedTool: string;
   viewMode: '2d' | '3d';
   isSimulating: boolean;
+  onComponentAdd?: (component: SolarComponent) => void;
 }
 
-const Workspace: React.FC<WorkspaceProps> = ({ selectedTool, viewMode, isSimulating }) => {
+const Workspace: React.FC<WorkspaceProps> = ({ selectedTool, viewMode, isSimulating, onComponentAdd }) => {
   const [zoom, setZoom] = useState(100);
   const [showGrid, setShowGrid] = useState(true);
   const [components, setComponents] = useState<SolarComponent[]>([]);
+  const [wires, setWires] = useState<WireConnection[]>([]);
   const [selectedComponent, setSelectedComponent] = useState<string | null>(null);
+  const [selectedWire, setSelectedWire] = useState<string | null>(null);
   const [draggedComponent, setDraggedComponent] = useState<string | null>(null);
+  const [isWiring, setIsWiring] = useState(false);
+  const [wiringStart, setWiringStart] = useState<{ componentId: string; connectionId: string } | null>(null);
+  const [showSpecForm, setShowSpecForm] = useState(false);
+  const [editingComponent, setEditingComponent] = useState<SolarComponent | null>(null);
   const workspaceRef = useRef<HTMLDivElement>(null);
 
   const handleDrop = (e: React.DragEvent) => {
@@ -30,8 +41,8 @@ const Workspace: React.FC<WorkspaceProps> = ({ selectedTool, viewMode, isSimulat
     const rect = workspaceRef.current?.getBoundingClientRect();
     if (!rect) return;
 
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const x = (e.clientX - rect.left) / (zoom / 100);
+    const y = (e.clientY - rect.top) / (zoom / 100);
 
     const componentSpecs = getDefaultSpecs(selectedTool);
     
@@ -44,18 +55,64 @@ const Workspace: React.FC<WorkspaceProps> = ({ selectedTool, viewMode, isSimulat
       connections: getDefaultConnections(selectedTool),
       status: 'active',
       visualStyle: {
-        width: selectedTool === 'solar-panel' ? 120 : selectedTool === 'battery' ? 80 : 140,
-        height: selectedTool === 'solar-panel' ? 60 : selectedTool === 'battery' ? 70 : 90,
+        width: getComponentWidth(selectedTool),
+        height: getComponentHeight(selectedTool),
         color: '#000',
         borderColor: '#333',
         iconType: 'svg',
         icon: '',
         showLabels: true,
         showSpecs: false
-      }
+      },
+      manufacturer: 'Generic',
+      model: 'Standard'
     };
 
     setComponents(prev => [...prev, newComponent]);
+    
+    // Auto-open spec form for new component
+    setEditingComponent(newComponent);
+    setShowSpecForm(true);
+    
+    onComponentAdd?.(newComponent);
+  };
+
+  const getComponentWidth = (type: string) => {
+    switch (type) {
+      case 'solar-panel': return 120;
+      case 'battery': return 80;
+      case 'inverter': return 140;
+      case 'charge-controller': return 100;
+      case 'wire': return 4;
+      case 'meter': return 60;
+      case 'combiner-box': return 80;
+      case 'breaker': return 40;
+      case 'fuse': return 30;
+      case 'surge-protector': return 60;
+      case 'mounting': return 160;
+      case 'busbar': return 100;
+      case 'monitor': return 80;
+      default: return 80;
+    }
+  };
+
+  const getComponentHeight = (type: string) => {
+    switch (type) {
+      case 'solar-panel': return 60;
+      case 'battery': return 70;
+      case 'inverter': return 90;
+      case 'charge-controller': return 80;
+      case 'wire': return 4;
+      case 'meter': return 40;
+      case 'combiner-box': return 60;
+      case 'breaker': return 20;
+      case 'fuse': return 15;
+      case 'surge-protector': return 40;
+      case 'mounting': return 20;
+      case 'busbar': return 20;
+      case 'monitor': return 50;
+      default: return 60;
+    }
   };
 
   const getDefaultSpecs = (type: string) => {
@@ -66,24 +123,52 @@ const Workspace: React.FC<WorkspaceProps> = ({ selectedTool, viewMode, isSimulat
           voltage: 30,
           current: 10,
           efficiency: 21,
-          dimensions: { width: 1200, height: 600, depth: 40 }
+          openCircuitVoltage: 38.5,
+          shortCircuitCurrent: 9.8,
+          dimensions: { width: 1650, height: 990, depth: 35 }
         };
       case 'battery':
         return {
           capacity: 100,
           voltage: 12,
           current: 50,
-          dimensions: { width: 300, height: 200, depth: 180 }
+          cycleLife: 2000,
+          depthOfDischarge: 80,
+          dimensions: { width: 330, height: 173, depth: 220 }
         };
       case 'inverter':
         return {
           power: 3000,
+          kva: 3.5,
           voltage: 12,
           efficiency: 95,
+          powerFactor: 0.95,
           dimensions: { width: 400, height: 200, depth: 100 }
         };
+      case 'charge-controller':
+        return {
+          current: 40,
+          voltage: 12,
+          power: 520,
+          efficiency: 98,
+          mpptVoltageRange: { min: 12, max: 100 },
+          dimensions: { width: 186, height: 130, depth: 70 }
+        };
+      case 'wire':
+        return {
+          wireGauge: '12',
+          currentRating: 30,
+          temperatureRating: 90,
+          dimensions: { width: 4, height: 4, depth: 1000 }
+        };
       default:
-        return {};
+        return {
+          power: 0,
+          voltage: 12,
+          current: 0,
+          efficiency: 95,
+          dimensions: { width: 100, height: 100, depth: 50 }
+        };
     }
   };
 
@@ -91,23 +176,105 @@ const Workspace: React.FC<WorkspaceProps> = ({ selectedTool, viewMode, isSimulat
     switch (type) {
       case 'solar-panel':
         return [
-          { id: 'pos', type: 'positive' as const, position: { x: 40, y: 60 } },
-          { id: 'neg', type: 'negative' as const, position: { x: 80, y: 60 } }
+          { id: 'pos', type: 'dc-positive' as const, position: { x: 40, y: 60 }, isRequired: true },
+          { id: 'neg', type: 'dc-negative' as const, position: { x: 80, y: 60 }, isRequired: true }
         ];
       case 'battery':
         return [
-          { id: 'pos', type: 'positive' as const, position: { x: 20, y: 0 } },
-          { id: 'neg', type: 'negative' as const, position: { x: 60, y: 0 } }
+          { id: 'pos', type: 'dc-positive' as const, position: { x: 20, y: 0 }, isRequired: true },
+          { id: 'neg', type: 'dc-negative' as const, position: { x: 60, y: 0 }, isRequired: true }
         ];
       case 'inverter':
         return [
-          { id: 'dc-pos', type: 'positive' as const, position: { x: 20, y: 90 } },
-          { id: 'dc-neg', type: 'negative' as const, position: { x: 40, y: 90 } },
-          { id: 'ac-out', type: 'ac-out' as const, position: { x: 120, y: 90 } }
+          { id: 'dc-pos', type: 'dc-positive' as const, position: { x: 20, y: 90 }, isRequired: true },
+          { id: 'dc-neg', type: 'dc-negative' as const, position: { x: 40, y: 90 }, isRequired: true },
+          { id: 'ac-out', type: 'ac-line' as const, position: { x: 120, y: 45 }, isRequired: false },
+          { id: 'ac-neutral', type: 'ac-neutral' as const, position: { x: 120, y: 65 }, isRequired: false },
+          { id: 'ground', type: 'ground' as const, position: { x: 120, y: 85 }, isRequired: false }
+        ];
+      case 'charge-controller':
+        return [
+          { id: 'pv-pos', type: 'dc-positive' as const, position: { x: 20, y: 0 }, isRequired: true },
+          { id: 'pv-neg', type: 'dc-negative' as const, position: { x: 40, y: 0 }, isRequired: true },
+          { id: 'bat-pos', type: 'dc-positive' as const, position: { x: 20, y: 80 }, isRequired: true },
+          { id: 'bat-neg', type: 'dc-negative' as const, position: { x: 40, y: 80 }, isRequired: true },
+          { id: 'load-pos', type: 'output' as const, position: { x: 80, y: 40 }, isRequired: false },
+          { id: 'load-neg', type: 'output' as const, position: { x: 80, y: 50 }, isRequired: false }
         ];
       default:
-        return [];
+        return [
+          { id: 'input', type: 'input' as const, position: { x: 0, y: 25 }, isRequired: false },
+          { id: 'output', type: 'output' as const, position: { x: 80, y: 25 }, isRequired: false }
+        ];
     }
+  };
+
+  const handleConnectionStart = (componentId: string, connectionId: string) => {
+    if (selectedTool === 'wire' || isWiring) {
+      setWiringStart({ componentId, connectionId });
+      setIsWiring(true);
+    }
+  };
+
+  const handleConnectionEnd = (componentId: string, connectionId: string) => {
+    if (isWiring && wiringStart && wiringStart.componentId !== componentId) {
+      const newWire: WireConnection = {
+        id: `wire-${Date.now()}`,
+        from: { componentId: wiringStart.componentId, connectionPointId: wiringStart.connectionId },
+        to: { componentId, connectionPointId: connectionId },
+        wireType: 'dc-positive', // Default, should be determined by connection types
+        wireGauge: '12',
+        length: 5, // Default length
+        current: 0,
+        powerLoss: 0,
+        voltageDrop: 0,
+        validation: {
+          isValid: true,
+          errors: [],
+          warnings: []
+        },
+        visualPath: calculateWirePath(wiringStart.componentId, componentId)
+      };
+      
+      setWires(prev => [...prev, newWire]);
+      setWiringStart(null);
+      setIsWiring(false);
+    }
+  };
+
+  const calculateWirePath = (fromId: string, toId: string) => {
+    const fromComponent = components.find(c => c.id === fromId);
+    const toComponent = components.find(c => c.id === toId);
+    
+    if (!fromComponent || !toComponent) return [];
+    
+    return [
+      { x: fromComponent.position.x + fromComponent.visualStyle.width / 2, y: fromComponent.position.y + fromComponent.visualStyle.height },
+      { x: toComponent.position.x + toComponent.visualStyle.width / 2, y: toComponent.position.y }
+    ];
+  };
+
+  const handleComponentSpecSave = (data: ComponentFormData) => {
+    if (editingComponent) {
+      setComponents(prev => prev.map(comp => 
+        comp.id === editingComponent.id 
+          ? { 
+              ...comp, 
+              manufacturer: data.manufacturer,
+              model: data.model,
+              specifications: { ...comp.specifications, ...data.specifications },
+              customSpecs: data.customFields
+            }
+          : comp
+      ));
+    }
+    setEditingComponent(null);
+    setShowSpecForm(false);
+  };
+
+  const handleComponentDoubleClick = (component: SolarComponent) => {
+    setEditingComponent(component);
+    setShowSpecForm(true);
   };
 
   const renderComponent = (comp: SolarComponent) => {
@@ -116,21 +283,26 @@ const Workspace: React.FC<WorkspaceProps> = ({ selectedTool, viewMode, isSimulat
       component: comp,
       isSelected,
       onSelect: () => setSelectedComponent(comp.id),
-      showDetails: isSelected
+      showDetails: isSelected,
+      onDoubleClick: () => handleComponentDoubleClick(comp),
+      onConnectionStart: (connectionId: string) => handleConnectionStart(comp.id, connectionId),
+      onConnectionEnd: (connectionId: string) => handleConnectionEnd(comp.id, connectionId)
     };
 
     switch (comp.type) {
       case 'solar-panel':
         return <SolarPanelComponent key={comp.id} {...commonProps} />;
       case 'battery':
-        return <BatteryComponent key={comp.id} {...commonProps} chargeLevel={75} />;
+        return <BatteryComponent key={comp.id} {...commonProps} chargeLevel={isSimulating ? 75 : 50} />;
       case 'inverter':
         return <InverterComponent key={comp.id} {...commonProps} powerOutput={isSimulating ? 1200 : 0} />;
+      case 'charge-controller':
+        return <ChargeControllerComponent key={comp.id} {...commonProps} chargingPower={isSimulating ? 400 : 0} />;
       default:
         return (
           <div
             key={comp.id}
-            className="absolute border-2 rounded-lg bg-orange-500 text-white text-xs flex items-center justify-center cursor-move"
+            className="absolute border-2 rounded-lg bg-gradient-to-br from-gray-500 to-gray-700 text-white text-xs flex items-center justify-center cursor-move hover:shadow-lg transition-all"
             style={{
               left: comp.position.x,
               top: comp.position.y,
@@ -138,8 +310,14 @@ const Workspace: React.FC<WorkspaceProps> = ({ selectedTool, viewMode, isSimulat
               height: comp.visualStyle.height,
             }}
             onClick={() => setSelectedComponent(comp.id)}
+            onDoubleClick={() => handleComponentDoubleClick(comp)}
           >
-            {comp.type}
+            <div className="text-center">
+              <div className="font-semibold">{comp.type.replace('-', ' ')}</div>
+              {comp.manufacturer && (
+                <div className="text-[10px] opacity-75">{comp.manufacturer}</div>
+              )}
+            </div>
           </div>
         );
     }
@@ -150,9 +328,22 @@ const Workspace: React.FC<WorkspaceProps> = ({ selectedTool, viewMode, isSimulat
     
     return (
       <div className="absolute inset-0 pointer-events-none">
-        {/* Energy flow animations between components */}
-        <div className="absolute top-1/2 left-1/4 w-32 h-1 bg-gradient-to-r from-yellow-400 to-green-400 energy-flow rounded-full"></div>
-        <div className="absolute top-1/3 left-1/2 w-24 h-1 bg-gradient-to-r from-green-400 to-blue-400 energy-flow rounded-full" style={{ animationDelay: '0.5s' }}></div>
+        {/* Render wire energy flows */}
+        {wires.map(wire => (
+          <div key={`flow-${wire.id}`} className="absolute">
+            {wire.current > 0 && wire.visualPath && wire.visualPath.length >= 2 && (
+              <div 
+                className="h-1 bg-gradient-to-r from-transparent via-yellow-400 to-transparent rounded-full animate-pulse"
+                style={{
+                  left: wire.visualPath[0].x,
+                  top: wire.visualPath[0].y,
+                  width: Math.abs(wire.visualPath[1].x - wire.visualPath[0].x),
+                  transform: `rotate(${Math.atan2(wire.visualPath[1].y - wire.visualPath[0].y, wire.visualPath[1].x - wire.visualPath[0].x)}rad)`
+                }}
+              />
+            )}
+          </div>
+        ))}
       </div>
     );
   };
@@ -170,13 +361,28 @@ const Workspace: React.FC<WorkspaceProps> = ({ selectedTool, viewMode, isSimulat
           >
             <Grid3X3 className="h-4 w-4" />
           </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setIsWiring(!isWiring)}
+            className={isWiring ? 'bg-primary text-primary-foreground' : ''}
+            title="Wire Mode"
+          >
+            <Cable className="h-4 w-4" />
+          </Button>
           <Badge variant="outline">{viewMode.toUpperCase()}</Badge>
           {selectedTool && (
             <Badge variant="secondary">Tool: {selectedTool.replace('-', ' ')}</Badge>
           )}
+          {isWiring && (
+            <Badge variant="destructive" className="animate-pulse">Wiring Mode</Badge>
+          )}
         </div>
         
         <div className="flex items-center gap-2">
+          <div className="text-xs text-muted-foreground">
+            Components: {components.length} | Wires: {wires.length}
+          </div>
           <Button variant="ghost" size="sm" onClick={() => setZoom(Math.max(25, zoom - 25))}>
             <ZoomOut className="h-4 w-4" />
           </Button>
@@ -196,8 +402,23 @@ const Workspace: React.FC<WorkspaceProps> = ({ selectedTool, viewMode, isSimulat
           onDrop={handleDrop}
           onDragOver={(e) => e.preventDefault()}
         >
+          {/* SVG Layer for wires */}
+          <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 1 }}>
+            {wires.map(wire => (
+              <WireComponent
+                key={wire.id}
+                connection={wire}
+                isSelected={selectedWire === wire.id}
+                onSelect={() => setSelectedWire(wire.id)}
+                showDetails={selectedWire === wire.id}
+              />
+            ))}
+          </svg>
+          
           {/* Components */}
-          {components.map(renderComponent)}
+          <div style={{ zIndex: 2 }} className="relative">
+            {components.map(renderComponent)}
+          </div>
           
           {/* Energy Flow Animation */}
           {renderEnergyFlow()}
@@ -214,7 +435,7 @@ const Workspace: React.FC<WorkspaceProps> = ({ selectedTool, viewMode, isSimulat
           )}
           
           {/* Drop Zone Indicator */}
-          {selectedTool && selectedTool !== 'move' && (
+          {selectedTool && selectedTool !== 'move' && !isWiring && (
             <div className="absolute inset-0 border-2 border-dashed border-primary/30 bg-primary/5 flex items-center justify-center pointer-events-none">
               <div className="text-center">
                 <p className="text-lg font-medium text-primary">Drop {selectedTool.replace('-', ' ')} here</p>
@@ -222,8 +443,40 @@ const Workspace: React.FC<WorkspaceProps> = ({ selectedTool, viewMode, isSimulat
               </div>
             </div>
           )}
+
+          {/* Wiring Instructions */}
+          {isWiring && (
+            <div className="absolute top-4 left-4 bg-primary/90 text-primary-foreground p-3 rounded-lg shadow-lg">
+              <p className="text-sm font-medium">Wiring Mode Active</p>
+              <p className="text-xs">Click on component connection points to create wires</p>
+              {wiringStart && (
+                <p className="text-xs text-yellow-200 mt-1">
+                  Starting from {wiringStart.componentId} - Click destination
+                </p>
+              )}
+            </div>
+          )}
         </div>
       </div>
+
+      {/* Component Specification Form */}
+      {editingComponent && (
+        <ComponentSpecForm
+          isOpen={showSpecForm}
+          onClose={() => {
+            setShowSpecForm(false);
+            setEditingComponent(null);
+          }}
+          onSave={handleComponentSpecSave}
+          componentType={editingComponent.type}
+          initialData={{
+            manufacturer: editingComponent.manufacturer || '',
+            model: editingComponent.model || '',
+            specifications: editingComponent.specifications,
+            customFields: editingComponent.customSpecs
+          }}
+        />
+      )}
     </div>
   );
 };
