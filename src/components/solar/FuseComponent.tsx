@@ -47,54 +47,74 @@ const FuseComponent: React.FC<FuseComponentProps> = ({
       onClick={onSelect}
       onDoubleClick={onDoubleClick}
     >
-      {/* Fuse Body */}
-      <div className={`relative w-full h-full bg-gradient-to-br ${getStatusColor()} rounded-full shadow-xl border-2 border-gray-300 overflow-hidden`}>
+      {/* Realistic 3D Glass Fuse Body */}
+      <div className="relative w-full h-full bg-gradient-to-br from-gray-800 via-gray-700 to-gray-900 rounded-xl shadow-2xl border-2 border-gray-600 overflow-hidden">
         
-        {/* Fuse Glass/Ceramic Body */}
-        <div className="absolute inset-0 bg-gradient-to-br from-white/30 to-gray-200/50 rounded-full">
+        {/* Fuse Housing */}
+        <div className="absolute inset-1 bg-gradient-to-br from-gray-200 via-gray-300 to-gray-400 rounded-lg shadow-inner">
           
-          {/* Metal End Caps */}
-          <div className="absolute left-0 top-1/4 bottom-1/4 w-2 bg-gradient-to-r from-gray-300 to-gray-500 border-r border-gray-600" />
-          <div className="absolute right-0 top-1/4 bottom-1/4 w-2 bg-gradient-to-l from-gray-300 to-gray-500 border-l border-gray-600" />
-          
-          {/* Fuse Wire/Element Visible Through Glass */}
-          <div className="absolute inset-x-2 top-1/2 h-0.5 bg-gradient-to-r from-gray-400 via-silver to-gray-400 transform -translate-y-1/2" />
-          
-          {/* Current Rating Label */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="bg-white/80 px-2 py-1 rounded text-xs font-bold text-black">
-              {specifications.current || 15}A
+          {/* Glass Tube Body */}
+          <div className="absolute inset-3 bg-gradient-to-r from-amber-50 via-amber-100 to-amber-50 rounded-full border-2 border-amber-200 shadow-inner overflow-hidden">
+            
+            {/* Glass tube reflection */}
+            <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-transparent to-white/20 rounded-full" />
+            
+            {/* Metal End Caps */}
+            <div className="absolute left-0 top-1/4 bottom-1/4 w-4 bg-gradient-to-r from-gray-300 via-gray-400 to-gray-500 rounded-l-full border-r border-gray-600 shadow-md">
+              <div className="absolute inset-1 bg-gradient-to-r from-gray-200 to-gray-300 rounded-l-full" />
+              {/* Terminal screw */}
+              <div className="absolute right-1 top-1/2 transform -translate-y-1/2 w-1 h-1 bg-gray-600 rounded-full" />
+            </div>
+            
+            <div className="absolute right-0 top-1/4 bottom-1/4 w-4 bg-gradient-to-l from-gray-300 via-gray-400 to-gray-500 rounded-r-full border-l border-gray-600 shadow-md">
+              <div className="absolute inset-1 bg-gradient-to-l from-gray-200 to-gray-300 rounded-r-full" />
+              {/* Terminal screw */}
+              <div className="absolute left-1 top-1/2 transform -translate-y-1/2 w-1 h-1 bg-gray-600 rounded-full" />
+            </div>
+            
+            {/* Fuse Element Wire */}
+            {status !== 'error' ? (
+              <div className="absolute top-1/2 left-4 right-4 transform -translate-y-1/2 h-0.5 bg-gradient-to-r from-gray-600 via-gray-700 to-gray-600 rounded-full shadow-sm" />
+            ) : (
+              <>
+                {/* Blown fuse fragments */}
+                <div className="absolute top-1/2 left-4 w-2 transform -translate-y-1/2 h-0.5 bg-gray-800 rounded-full" />
+                <div className="absolute top-1/2 right-4 w-2 transform -translate-y-1/2 h-0.5 bg-gray-800 rounded-full" />
+                {/* Carbon deposit */}
+                <div className="absolute inset-0 bg-black/20 rounded-full" />
+              </>
+            )}
+            
+            {/* Rating Labels */}
+            <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1">
+              <div className="bg-blue-600 text-white px-1 py-0.5 rounded text-[10px] font-bold shadow-md">
+                {specifications.current || 15}A
+              </div>
+            </div>
+            
+            <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1">
+              <div className="bg-red-600 text-white px-1 py-0.5 rounded text-[10px] font-bold shadow-md">
+                {specifications.voltage || 600}V
+              </div>
+            </div>
+            
+            {/* Status LED */}
+            <div className="absolute top-1 right-1 w-2 h-2 bg-gray-800 rounded-full border border-gray-600 shadow-inner flex items-center justify-center">
+              <div className={`w-1.5 h-1.5 rounded-full ${
+                status === 'generating' ? 'bg-green-400 animate-pulse' : 
+                status === 'error' ? 'bg-red-400' : 'bg-gray-500'
+              }`} />
             </div>
           </div>
           
-          {/* Voltage Rating */}
-          <div className="absolute top-1 left-1/2 transform -translate-x-1/2">
-            <div className="bg-black/70 text-white px-1 py-0.5 rounded text-[8px]">
-              {specifications.voltage || 600}V
-            </div>
+          {/* Fuse Holder Clips */}
+          <div className="absolute -left-1 top-1/3 bottom-1/3 w-2 bg-gradient-to-r from-gray-600 to-gray-400 rounded-r border border-gray-700 shadow-md" />
+          <div className="absolute -right-1 top-1/3 bottom-1/3 w-2 bg-gradient-to-l from-gray-600 to-gray-400 rounded-l border border-gray-700 shadow-md" />
+          
+          {/* Manufacturer Label */}
+          <div className="absolute bottom-1 left-2 bg-gray-800 text-white px-1 py-0.5 rounded text-[8px] font-mono">
+            {component.manufacturer || 'FUSE'}
           </div>
-          
-          {/* Status Indicator */}
-          <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 w-2 h-2 rounded-full">
-            <div className={`w-full h-full rounded-full ${
-              status === 'active' ? 'bg-green-400 animate-pulse' : 
-              status === 'error' ? 'bg-red-400 animate-pulse' : 'bg-gray-500'
-            }`} />
-          </div>
-          
-          {/* Connection Points */}
-          <div className="absolute -left-1 top-1/2 transform -translate-y-1/2 w-2 h-2 bg-gradient-to-r from-copper to-yellow-600 rounded-full border border-yellow-800 shadow-md" title="Input" />
-          <div className="absolute -right-1 top-1/2 transform -translate-y-1/2 w-2 h-2 bg-gradient-to-r from-copper to-yellow-600 rounded-full border border-yellow-800 shadow-md" title="Output" />
-          
-          {/* Manufacturer Marking */}
-          <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2">
-            <div className="text-[6px] text-gray-700 font-mono">
-              {component.manufacturer || 'FUSE'}
-            </div>
-          </div>
-          
-          {/* Type Indicator */}
-          <div className="absolute top-2 right-2 w-1 h-1 bg-blue-500 rounded-full" title="Fast-Blow" />
         </div>
       </div>
 

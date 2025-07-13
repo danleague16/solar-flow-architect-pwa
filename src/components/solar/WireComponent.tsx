@@ -33,10 +33,10 @@ const WireComponent: React.FC<WireComponentProps> = ({
 
   const getWireThickness = () => {
     const gauge = parseInt(connection.wireGauge) || 12;
-    if (gauge <= 4) return 8;
-    if (gauge <= 8) return 6;
-    if (gauge <= 12) return 4;
-    return 2;
+    if (gauge <= 4) return 12;
+    if (gauge <= 8) return 10;
+    if (gauge <= 12) return 8;
+    return 6;
   };
 
   const renderWirePath = () => {
@@ -48,17 +48,35 @@ const WireComponent: React.FC<WireComponentProps> = ({
 
     return (
       <g>
-        {/* Wire shadow */}
+        {/* Wire outer casing shadow */}
         <path
           d={pathData}
-          stroke="#00000020"
+          stroke="#00000040"
+          strokeWidth={getWireThickness() + 6}
+          fill="none"
+          strokeLinecap="round"
+          transform="translate(3, 3)"
+        />
+        
+        {/* Wire outer insulation */}
+        <path
+          d={pathData}
+          stroke="#2c2c2c"
+          strokeWidth={getWireThickness() + 4}
+          fill="none"
+          strokeLinecap="round"
+        />
+        
+        {/* Wire inner conductor highlight */}
+        <path
+          d={pathData}
+          stroke="url(#wireHighlight)"
           strokeWidth={getWireThickness() + 2}
           fill="none"
           strokeLinecap="round"
-          transform="translate(2, 2)"
         />
         
-        {/* Main wire */}
+        {/* Main wire conductor */}
         <path
           d={pathData}
           stroke={getWireColor()}
@@ -66,7 +84,7 @@ const WireComponent: React.FC<WireComponentProps> = ({
           fill="none"
           strokeLinecap="round"
           className={`transition-all duration-200 ${
-            isSelected || isHighlighted ? 'drop-shadow-lg' : ''
+            isSelected || isHighlighted ? 'drop-shadow-lg filter brightness-110' : ''
           } ${connection.isHighlighted ? 'animate-pulse' : ''}`}
           onMouseEnter={() => setIsHighlighted(true)}
           onMouseLeave={() => setIsHighlighted(false)}
@@ -74,30 +92,77 @@ const WireComponent: React.FC<WireComponentProps> = ({
           style={{ cursor: 'pointer' }}
         />
 
+        {/* Wire strands texture */}
+        <path
+          d={pathData}
+          stroke="url(#wireStrands)"
+          strokeWidth={Math.max(1, getWireThickness() - 2)}
+          fill="none"
+          strokeLinecap="round"
+          opacity={0.6}
+        />
+
         {/* Current flow animation */}
         {connection.current > 0 && (
-          <path
-            d={pathData}
-            stroke="url(#currentFlow)"
-            strokeWidth={2}
-            fill="none"
-            strokeLinecap="round"
-            className="animate-pulse"
-          />
+          <>
+            <path
+              d={pathData}
+              stroke="url(#currentFlow)"
+              strokeWidth={3}
+              fill="none"
+              strokeLinecap="round"
+              className="animate-pulse"
+            />
+            <path
+              d={pathData}
+              stroke="url(#currentGlow)"
+              strokeWidth={getWireThickness() + 8}
+              fill="none"
+              strokeLinecap="round"
+              className="animate-pulse"
+              opacity={0.3}
+            />
+          </>
         )}
 
-        {/* Connection points */}
+        {/* Realistic connection terminals */}
         {connection.visualPath.map((point, index) => (
-          <circle
-            key={index}
-            cx={point.x}
-            cy={point.y}
-            r={4}
-            fill={getWireColor()}
-            stroke="#ffffff"
-            strokeWidth={2}
-            className="drop-shadow-sm"
-          />
+          <g key={index}>
+            {/* Terminal base shadow */}
+            <circle
+              cx={point.x + 1}
+              cy={point.y + 1}
+              r={6}
+              fill="#00000030"
+            />
+            {/* Terminal base */}
+            <circle
+              cx={point.x}
+              cy={point.y}
+              r={6}
+              fill="url(#terminalGradient)"
+              stroke="#666"
+              strokeWidth={1}
+            />
+            {/* Terminal screw */}
+            <circle
+              cx={point.x}
+              cy={point.y}
+              r={3}
+              fill={getWireColor()}
+              stroke="#333"
+              strokeWidth={1}
+            />
+            {/* Screw slot */}
+            <line
+              x1={point.x - 2}
+              y1={point.y}
+              x2={point.x + 2}
+              y2={point.y}
+              stroke="#666"
+              strokeWidth={0.5}
+            />
+          </g>
         ))}
       </g>
     );
@@ -147,16 +212,38 @@ const WireComponent: React.FC<WireComponentProps> = ({
       <defs>
         <linearGradient id="currentFlow" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="transparent" />
-          <stop offset="50%" stopColor="#fbbf24" />
+          <stop offset="30%" stopColor="#fbbf24" />
+          <stop offset="70%" stopColor="#f59e0b" />
           <stop offset="100%" stopColor="transparent" />
           <animateTransform
             attributeName="gradientTransform"
             type="translate"
             values="0 0; 100 0; 0 0"
-            dur="2s"
+            dur="1.5s"
             repeatCount="indefinite"
           />
         </linearGradient>
+        
+        <radialGradient id="currentGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#fbbf24" stopOpacity="0.8" />
+          <stop offset="100%" stopColor="#fbbf24" stopOpacity="0" />
+        </radialGradient>
+        
+        <linearGradient id="wireHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.4" />
+          <stop offset="50%" stopColor="transparent" />
+          <stop offset="100%" stopColor="#000000" stopOpacity="0.2" />
+        </linearGradient>
+        
+        <pattern id="wireStrands" x="0" y="0" width="4" height="2" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="1" x2="4" y2="1" stroke="#ffffff" strokeWidth="0.5" opacity="0.3" />
+        </pattern>
+        
+        <radialGradient id="terminalGradient" cx="30%" cy="30%" r="70%">
+          <stop offset="0%" stopColor="#e5e7eb" />
+          <stop offset="50%" stopColor="#9ca3af" />
+          <stop offset="100%" stopColor="#4b5563" />
+        </radialGradient>
       </defs>
 
       {/* Wire rendering */}

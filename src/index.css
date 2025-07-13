@@ -178,6 +178,41 @@
 }
 
 /* Enhanced Component styles */
+
+    /* Gradient utilities */
+    .bg-gradient-radial {
+      background: radial-gradient(var(--tw-gradient-stops));
+    }
+    
+    .drop-shadow-glow {
+      filter: drop-shadow(0 0 8px rgba(var(--primary), 0.6));
+    }
+    
+    /* Metallic finish utilities */
+    .metal-brushed {
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 1px,
+        rgba(255, 255, 255, 0.1) 1px,
+        rgba(255, 255, 255, 0.1) 2px
+      );
+    }
+    
+    /* Copper/brass colors */
+    .bg-copper-300 { background-color: #fb9b6b; }
+    .bg-copper-400 { background-color: #f9805f; }
+    .bg-copper-600 { background-color: #d97651; }
+    .bg-copper-700 { background-color: #c26b45; }
+    .bg-copper-800 { background-color: #a55f3c; }
+    .border-copper-700 { border-color: #c26b45; }
+    .border-copper-800 { border-color: #a55f3c; }
+    
+    .bg-brass-200 { background-color: #fde68a; }
+    .bg-brass-300 { background-color: #fcd34d; }
+    .bg-brass-600 { background-color: #d97706; }
+    .bg-brass-700 { border-color: #b45309; }
+    .border-brass-700 { border-color: #b45309; }
 .solar-panel {
   @apply bg-gradient-to-br from-slate-800 to-slate-900 border-2 border-slate-600 rounded-md shadow-lg;
   background-image: 

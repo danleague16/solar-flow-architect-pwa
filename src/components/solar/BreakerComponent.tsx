@@ -47,14 +47,14 @@ const BreakerComponent: React.FC<BreakerComponentProps> = ({
       onClick={onSelect}
       onDoubleClick={onDoubleClick}
     >
-      {/* Breaker Housing */}
-      <div className={`relative w-full h-full bg-gradient-to-br ${getStatusColor()} rounded-lg shadow-xl border-2 border-gray-400 overflow-hidden`}>
+      {/* Professional Circuit Breaker Housing */}
+      <div className="relative w-full h-full bg-gradient-to-br from-gray-800 via-gray-700 to-gray-900 rounded-xl shadow-2xl border-2 border-gray-600 overflow-hidden">
         
-        {/* Breaker Body */}
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-200/40 to-gray-500/40 rounded-lg">
+        {/* Molded Case Body */}
+        <div className="absolute inset-1 bg-gradient-to-br from-gray-200 via-gray-300 to-gray-400 rounded-lg shadow-inner">
           
-          {/* Front Face Plate */}
-          <div className="absolute inset-1 bg-gradient-to-br from-gray-100 to-gray-300 rounded border border-gray-400">
+          {/* Front Panel */}
+          <div className="absolute inset-2 bg-gradient-to-b from-gray-800 via-gray-900 to-black rounded border border-gray-600 shadow-lg">
             
             {/* Switch Handle */}
             <div className="absolute top-2 left-1/2 transform -translate-x-1/2 w-8 h-12 bg-gradient-to-b from-gray-600 to-gray-800 rounded border border-gray-700 shadow-inner">

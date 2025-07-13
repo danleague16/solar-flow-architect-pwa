@@ -48,14 +48,19 @@ const CombinerBoxComponent: React.FC<CombinerBoxProps> = ({
       onClick={onSelect}
       onDoubleClick={onDoubleClick}
     >
-      {/* Combiner Box Enclosure */}
-      <div className={`relative w-full h-full bg-gradient-to-br ${getStatusColor()} rounded-lg shadow-2xl border-2 border-gray-400 overflow-hidden`}>
+      {/* Professional Combiner Box Housing */}
+      <div className="relative w-full h-full bg-gradient-to-br from-gray-800 via-gray-700 to-gray-900 rounded-xl shadow-2xl border-2 border-gray-600 overflow-hidden">
         
-        {/* Metal Enclosure */}
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-300/40 to-gray-500/40 rounded-lg">
+        {/* Stainless Steel Enclosure */}
+        <div className="absolute inset-1 bg-gradient-to-br from-gray-200 via-gray-300 to-gray-400 rounded-lg shadow-inner">
           
-          {/* Front Panel */}
-          <div className="absolute inset-1 bg-gradient-to-br from-gray-200 to-gray-400 rounded-md border border-gray-500">
+          {/* Brushed stainless steel texture */}
+          <div className="absolute inset-0 opacity-30" style={{
+            backgroundImage: `repeating-linear-gradient(90deg, transparent, transparent 1px, rgba(255,255,255,0.1) 1px, rgba(255,255,255,0.1) 2px)`
+          }} />
+          
+          {/* Front Access Panel */}
+          <div className="absolute inset-2 bg-gradient-to-b from-gray-800 via-gray-900 to-black rounded border border-gray-600 shadow-lg">
             
             {/* Label Plate */}
             <div className="absolute top-2 left-2 right-2 h-6 bg-gradient-to-r from-yellow-400 to-yellow-500 rounded border border-yellow-600 flex items-center justify-center">

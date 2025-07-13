@@ -69,113 +69,138 @@ const LoadComponent: React.FC<LoadComponentProps> = ({
       onClick={onSelect}
       onDoubleClick={onDoubleClick}
     >
-      {/* Load Device Body */}
-      <div className={`relative w-full h-full bg-gradient-to-br ${getStatusColor()} rounded-xl shadow-xl border-2 border-gray-300 overflow-hidden`}>
+      {/* Realistic 3D Load Device Housing */}
+      <div className="relative w-full h-full bg-gradient-to-br from-gray-800 via-gray-700 to-gray-900 rounded-xl shadow-2xl border-2 border-gray-600 overflow-hidden">
         
-        {/* Metallic Frame */}
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-200/30 to-gray-400/30 rounded-xl">
+        {/* Metal Case with brushed aluminum finish */}
+        <div className="absolute inset-1 bg-gradient-to-br from-gray-200 via-gray-300 to-gray-400 rounded-lg shadow-inner">
           
-          {/* Device Screen/Display */}
-          <div className="absolute top-2 left-2 right-2 h-8 bg-gradient-to-br from-gray-900 to-black rounded-md border border-gray-600 flex items-center justify-center">
-            <div className="flex items-center gap-2">
-              <div className="text-lg">{getLoadIcon()}</div>
-              <div className="text-green-400 text-xs font-mono">
-                {powerConsumption > 0 ? `${powerConsumption}W` : 'OFF'}
+          {/* Brushed metal texture overlay */}
+          <div className="absolute inset-0 opacity-20" style={{
+            backgroundImage: `repeating-linear-gradient(90deg, transparent, transparent 1px, rgba(255,255,255,0.1) 1px, rgba(255,255,255,0.1) 2px)`
+          }} />
+          
+          {/* Front Panel */}
+          <div className="absolute inset-2 bg-gradient-to-b from-gray-800 via-gray-900 to-black rounded border border-gray-600 shadow-lg">
+            
+            {/* LCD Display Screen */}
+            <div className="absolute top-2 left-2 right-2 h-8 bg-black rounded border-2 border-gray-500 shadow-inner overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-b from-green-900 to-green-950">
+                {powerConsumption > 0 && (
+                  <>
+                    <div className="absolute inset-0 bg-green-400/10" />
+                    <div className="absolute inset-1 flex items-center justify-center">
+                      <span className="text-green-400 text-sm font-mono font-bold tracking-wider drop-shadow-glow">
+                        {getLoadIcon()} {powerConsumption}W
+                      </span>
+                    </div>
+                    <div className="absolute top-0 left-0 right-0 h-px bg-green-400/30" />
+                    <div className="absolute bottom-0 left-0 right-0 h-px bg-green-400/30" />
+                  </>
+                )}
+                {powerConsumption === 0 && (
+                  <div className="absolute inset-1 flex items-center justify-center">
+                    <span className="text-gray-600 text-sm font-mono font-bold">
+                      {getLoadIcon()} STANDBY
+                    </span>
+                  </div>
+                )}
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent" />
+            </div>
+
+            {/* Power Button */}
+            <div className="absolute top-2 right-2 w-6 h-6 bg-gradient-to-br from-gray-700 to-gray-900 rounded-full border border-gray-500 shadow-inner flex items-center justify-center">
+              <div className={`w-3 h-3 rounded-full ${
+                powerConsumption > 0 
+                  ? 'bg-green-400 shadow-green-300 animate-pulse' 
+                  : 'bg-gray-600'
+              }`} />
+            </div>
+
+            {/* Device Type Label */}
+            <div className="absolute bottom-8 left-2 right-2 text-center">
+              <div className="bg-black/70 text-white px-2 py-1 rounded text-xs font-bold">
+                {component.subType || 'DC Load'}
               </div>
             </div>
-          </div>
 
-          {/* Power Button */}
-          <div className="absolute top-2 right-2 w-6 h-6 bg-gradient-to-br from-gray-700 to-gray-900 rounded-full border border-gray-500 shadow-inner flex items-center justify-center">
-            <div className={`w-3 h-3 rounded-full ${
-              powerConsumption > 0 
-                ? 'bg-green-400 shadow-green-300 animate-pulse' 
-                : 'bg-gray-600'
-            }`} />
-          </div>
-
-          {/* Device Type Label */}
-          <div className="absolute bottom-8 left-2 right-2 text-center">
-            <div className="bg-black/70 text-white px-2 py-1 rounded text-xs font-bold">
-              {component.subType || 'DC Load'}
+            {/* Power Rating */}
+            <div className="absolute top-12 left-2 bg-blue-600 text-white px-2 py-1 rounded text-xs font-semibold">
+              {specifications.power}W
             </div>
-          </div>
 
-          {/* Power Rating */}
-          <div className="absolute top-12 left-2 bg-blue-600 text-white px-2 py-1 rounded text-xs font-semibold">
-            {specifications.power}W
-          </div>
+            {/* Voltage Rating */}
+            <div className="absolute top-12 right-2 bg-yellow-600 text-white px-1 py-1 rounded text-xs">
+              {specifications.voltage}V
+            </div>
 
-          {/* Voltage Rating */}
-          <div className="absolute top-12 right-2 bg-yellow-600 text-white px-1 py-1 rounded text-xs">
-            {specifications.voltage}V
-          </div>
+            {/* Connection Terminals */}
+            <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex gap-2">
+              {isACLoad ? (
+                // AC Connections
+                <>
+                  <div className="w-3 h-3 bg-red-600 rounded border-2 border-red-800 shadow-md" title="AC Line" />
+                  <div className="w-3 h-3 bg-blue-600 rounded border-2 border-blue-800 shadow-md" title="AC Neutral" />
+                  <div className="w-3 h-3 bg-green-600 rounded border-2 border-green-800 shadow-md" title="Ground" />
+                </>
+              ) : (
+                // DC Connections
+                <>
+                  <div className="w-3 h-3 bg-red-600 rounded border-2 border-red-800 shadow-md" title="DC Positive" />
+                  <div className="w-3 h-3 bg-black rounded border-2 border-gray-700 shadow-md" title="DC Negative" />
+                </>
+              )}
+            </div>
 
-          {/* Connection Terminals */}
-          <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex gap-2">
-            {isACLoad ? (
-              // AC Connections
-              <>
-                <div className="w-3 h-3 bg-red-600 rounded border-2 border-red-800 shadow-md" title="AC Line" />
-                <div className="w-3 h-3 bg-blue-600 rounded border-2 border-blue-800 shadow-md" title="AC Neutral" />
-                <div className="w-3 h-3 bg-green-600 rounded border-2 border-green-800 shadow-md" title="Ground" />
-              </>
-            ) : (
-              // DC Connections
-              <>
-                <div className="w-3 h-3 bg-red-600 rounded border-2 border-red-800 shadow-md" title="DC Positive" />
-                <div className="w-3 h-3 bg-black rounded border-2 border-gray-700 shadow-md" title="DC Negative" />
-              </>
+            {/* Ventilation Grilles */}
+            <div className="absolute left-2 top-20 bottom-12 w-1 space-y-1">
+              {Array.from({ length: 6 }, (_, i) => (
+                <div key={i} className="w-full h-1 bg-gray-600 rounded-full opacity-60" />
+              ))}
+            </div>
+
+            {/* Heat Sink Fins */}
+            <div className="absolute right-2 top-20 bottom-12 w-2 space-y-0.5">
+              {Array.from({ length: 8 }, (_, i) => (
+                <div key={i} className="w-full h-1 bg-gradient-to-r from-gray-600 to-gray-400 rounded-sm" />
+              ))}
+            </div>
+
+            {/* Load Activity Animation */}
+            {powerConsumption > 0 && (
+              <div className="absolute inset-0 bg-gradient-radial from-blue-200/20 via-transparent to-transparent animate-pulse" />
             )}
-          </div>
 
-          {/* Ventilation Grilles */}
-          <div className="absolute left-2 top-20 bottom-12 w-1 space-y-1">
-            {Array.from({ length: 6 }, (_, i) => (
-              <div key={i} className="w-full h-1 bg-gray-600 rounded-full opacity-60" />
-            ))}
-          </div>
+            {/* Brand/Model Label */}
+            <div className="absolute bottom-2 left-2 bg-gray-800 text-white px-1 py-0.5 rounded text-[10px]">
+              {component.manufacturer || 'LOAD'}
+            </div>
 
-          {/* Heat Sink Fins */}
-          <div className="absolute right-2 top-20 bottom-12 w-2 space-y-0.5">
-            {Array.from({ length: 8 }, (_, i) => (
-              <div key={i} className="w-full h-1 bg-gradient-to-r from-gray-600 to-gray-400 rounded-sm" />
-            ))}
-          </div>
+            {/* Efficiency Indicator */}
+            <div className="absolute top-20 right-8 w-1 h-8 bg-gray-700 rounded-full overflow-hidden">
+              <div 
+                className={`w-full bg-gradient-to-t transition-all duration-500 ${
+                  powerConsumption > 0 
+                    ? 'from-green-400 to-green-600' 
+                    : 'from-gray-500 to-gray-600'
+                }`}
+                style={{ height: `${Math.min(100, (powerConsumption / (specifications.power || 100)) * 100)}%` }}
+              />
+            </div>
 
-          {/* Load Activity Animation */}
-          {powerConsumption > 0 && (
-            <div className="absolute inset-0 bg-gradient-radial from-blue-200/20 via-transparent to-transparent animate-pulse" />
-          )}
-
-          {/* Brand/Model Label */}
-          <div className="absolute bottom-2 left-2 bg-gray-800 text-white px-1 py-0.5 rounded text-[10px]">
-            {component.manufacturer || 'LOAD'}
-          </div>
-
-          {/* Efficiency Indicator */}
-          <div className="absolute top-20 right-8 w-1 h-8 bg-gray-700 rounded-full overflow-hidden">
-            <div 
-              className={`w-full bg-gradient-to-t transition-all duration-500 ${
-                powerConsumption > 0 
-                  ? 'from-green-400 to-green-600' 
-                  : 'from-gray-500 to-gray-600'
-              }`}
-              style={{ height: `${Math.min(100, (powerConsumption / (specifications.power || 100)) * 100)}%` }}
-            />
-          </div>
-
-          {/* Status LED Indicators */}
-          <div className="absolute top-16 left-2 flex gap-1">
-            <div className={`w-1.5 h-1.5 rounded-full ${
-              status === 'active' ? 'bg-blue-400 animate-pulse' : 'bg-gray-600'
-            }`} title="Power" />
-            <div className={`w-1.5 h-1.5 rounded-full ${
-              powerConsumption > 0 ? 'bg-green-400' : 'bg-gray-600'
-            }`} title="Load" />
-            <div className={`w-1.5 h-1.5 rounded-full ${
-              status === 'overload' ? 'bg-red-400 animate-pulse' : 'bg-gray-600'
-            }`} title="Fault" />
+            {/* Status LED Indicators */}
+            <div className="absolute top-16 left-2 flex gap-1">
+              <div className={`w-1.5 h-1.5 rounded-full ${
+                status === 'active' ? 'bg-blue-400 animate-pulse' : 'bg-gray-600'
+              }`} title="Power" />
+              <div className={`w-1.5 h-1.5 rounded-full ${
+                powerConsumption > 0 ? 'bg-green-400' : 'bg-gray-600'
+              }`} title="Load" />
+              <div className={`w-1.5 h-1.5 rounded-full ${
+                status === 'overload' ? 'bg-red-400 animate-pulse' : 'bg-gray-600'
+              }`} title="Fault" />
+            </div>
           </div>
         </div>
       </div>
