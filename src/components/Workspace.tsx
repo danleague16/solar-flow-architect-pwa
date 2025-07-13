@@ -4,6 +4,10 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ZoomIn, ZoomOut, Move, RotateCw, Grid3X3 } from 'lucide-react';
+import { SolarComponent } from '@/types/solar-components';
+import SolarPanelComponent from '@/components/solar/SolarPanelComponent';
+import BatteryComponent from '@/components/solar/BatteryComponent';
+import InverterComponent from '@/components/solar/InverterComponent';
 
 interface WorkspaceProps {
   selectedTool: string;
@@ -14,15 +18,8 @@ interface WorkspaceProps {
 const Workspace: React.FC<WorkspaceProps> = ({ selectedTool, viewMode, isSimulating }) => {
   const [zoom, setZoom] = useState(100);
   const [showGrid, setShowGrid] = useState(true);
-  const [components, setComponents] = useState<Array<{
-    id: string;
-    type: string;
-    x: number;
-    y: number;
-    width: number;
-    height: number;
-    rotation: number;
-  }>>([]);
+  const [components, setComponents] = useState<SolarComponent[]>([]);
+  const [selectedComponent, setSelectedComponent] = useState<string | null>(null);
   const [draggedComponent, setDraggedComponent] = useState<string | null>(null);
   const workspaceRef = useRef<HTMLDivElement>(null);
 
@@ -36,63 +33,116 @@ const Workspace: React.FC<WorkspaceProps> = ({ selectedTool, viewMode, isSimulat
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
-    const newComponent = {
+    const componentSpecs = getDefaultSpecs(selectedTool);
+    
+    const newComponent: SolarComponent = {
       id: `${selectedTool}-${Date.now()}`,
-      type: selectedTool,
-      x: x - 50,
-      y: y - 25,
-      width: selectedTool === 'solar-panel' ? 100 : selectedTool === 'battery' ? 80 : 120,
-      height: selectedTool === 'solar-panel' ? 50 : selectedTool === 'battery' ? 60 : 80,
+      type: selectedTool as any,
+      position: { x: x - 50, y: y - 25 },
       rotation: 0,
+      specifications: componentSpecs,
+      connections: getDefaultConnections(selectedTool),
+      status: 'active',
+      visualStyle: {
+        width: selectedTool === 'solar-panel' ? 120 : selectedTool === 'battery' ? 80 : 140,
+        height: selectedTool === 'solar-panel' ? 60 : selectedTool === 'battery' ? 70 : 90,
+        color: '#000',
+        borderColor: '#333',
+        iconType: 'svg',
+        icon: '',
+        showLabels: true,
+        showSpecs: false
+      }
     };
 
     setComponents(prev => [...prev, newComponent]);
   };
 
-  const renderComponent = (comp: any) => {
-    const baseClasses = "absolute border-2 rounded-lg flex items-center justify-center text-white text-xs font-medium cursor-move transition-all hover:scale-105";
-    
-    let specificClasses = "";
-    let icon = "";
-    
+  const getDefaultSpecs = (type: string) => {
+    switch (type) {
+      case 'solar-panel':
+        return {
+          power: 300,
+          voltage: 30,
+          current: 10,
+          efficiency: 21,
+          dimensions: { width: 1200, height: 600, depth: 40 }
+        };
+      case 'battery':
+        return {
+          capacity: 100,
+          voltage: 12,
+          current: 50,
+          dimensions: { width: 300, height: 200, depth: 180 }
+        };
+      case 'inverter':
+        return {
+          power: 3000,
+          voltage: 12,
+          efficiency: 95,
+          dimensions: { width: 400, height: 200, depth: 100 }
+        };
+      default:
+        return {};
+    }
+  };
+
+  const getDefaultConnections = (type: string) => {
+    switch (type) {
+      case 'solar-panel':
+        return [
+          { id: 'pos', type: 'positive' as const, position: { x: 40, y: 60 } },
+          { id: 'neg', type: 'negative' as const, position: { x: 80, y: 60 } }
+        ];
+      case 'battery':
+        return [
+          { id: 'pos', type: 'positive' as const, position: { x: 20, y: 0 } },
+          { id: 'neg', type: 'negative' as const, position: { x: 60, y: 0 } }
+        ];
+      case 'inverter':
+        return [
+          { id: 'dc-pos', type: 'positive' as const, position: { x: 20, y: 90 } },
+          { id: 'dc-neg', type: 'negative' as const, position: { x: 40, y: 90 } },
+          { id: 'ac-out', type: 'ac-out' as const, position: { x: 120, y: 90 } }
+        ];
+      default:
+        return [];
+    }
+  };
+
+  const renderComponent = (comp: SolarComponent) => {
+    const isSelected = selectedComponent === comp.id;
+    const commonProps = {
+      component: comp,
+      isSelected,
+      onSelect: () => setSelectedComponent(comp.id),
+      showDetails: isSelected
+    };
+
     switch (comp.type) {
       case 'solar-panel':
-        specificClasses = "solar-panel";
-        icon = "☀️";
-        break;
+        return <SolarPanelComponent key={comp.id} {...commonProps} />;
       case 'battery':
-        specificClasses = "battery";
-        icon = "🔋";
-        break;
+        return <BatteryComponent key={comp.id} {...commonProps} chargeLevel={75} />;
       case 'inverter':
-        specificClasses = "inverter";
-        icon = "⚡";
-        break;
+        return <InverterComponent key={comp.id} {...commonProps} powerOutput={isSimulating ? 1200 : 0} />;
       default:
-        specificClasses = "appliance";
-        icon = "🏠";
+        return (
+          <div
+            key={comp.id}
+            className="absolute border-2 rounded-lg bg-orange-500 text-white text-xs flex items-center justify-center cursor-move"
+            style={{
+              left: comp.position.x,
+              top: comp.position.y,
+              width: comp.visualStyle.width,
+              height: comp.visualStyle.height,
+            }}
+            onClick={() => setSelectedComponent(comp.id)}
+          >
+            {comp.type}
+          </div>
+        );
     }
-
-    if (isSimulating && comp.type !== 'cable') {
-      specificClasses += " pulse-energy";
-    }
-
-    return (
-      <div
-        key={comp.id}
-        className={`${baseClasses} ${specificClasses}`}
-        style={{
-          left: comp.x,
-          top: comp.y,
-          width: comp.width,
-          height: comp.height,
-          transform: `rotate(${comp.rotation}deg)`,
-        }}
-      >
-        <span className="text-lg mr-1">{icon}</span>
-        <span>{comp.type.replace('-', ' ').toUpperCase()}</span>
-      </div>
-    );
   };
 
   const renderEnergyFlow = () => {
