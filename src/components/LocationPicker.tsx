@@ -131,6 +131,16 @@ export const LocationPicker: React.FC<LocationPickerProps> = ({
       return;
     }
 
+    // Check if we're in a secure context (HTTPS or localhost)
+    if (!window.isSecureContext && window.location.protocol !== 'http:') {
+      toast({
+        title: "Secure Context Required",
+        description: "Location services require HTTPS. Please use coordinates instead.",
+        variant: "destructive"
+      });
+      return;
+    }
+
     setIsLoading(true);
     navigator.geolocation.getCurrentPosition(
       (position) => {
@@ -155,16 +165,30 @@ export const LocationPicker: React.FC<LocationPickerProps> = ({
       (error) => {
         console.error('Geolocation error:', error);
         setIsLoading(false);
+        
+        let errorMessage = "Failed to get your current location.";
+        switch (error.code) {
+          case error.PERMISSION_DENIED:
+            errorMessage = "Location access denied. Please enable location permissions and try again.";
+            break;
+          case error.POSITION_UNAVAILABLE:
+            errorMessage = "Location information unavailable. Please try using coordinates instead.";
+            break;
+          case error.TIMEOUT:
+            errorMessage = "Location request timed out. Please try again or use coordinates.";
+            break;
+        }
+        
         toast({
           title: "Location Error",
-          description: "Failed to get your current location. Please check permissions.",
+          description: errorMessage,
           variant: "destructive"
         });
       },
       {
-        enableHighAccuracy: true,
-        timeout: 10000,
-        maximumAge: 60000
+        enableHighAccuracy: false, // Reduce accuracy for better compatibility
+        timeout: 15000, // Increase timeout
+        maximumAge: 300000 // Allow cached position up to 5 minutes
       }
     );
   }, [onLocationSelect, toast]);
