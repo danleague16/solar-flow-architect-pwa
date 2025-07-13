@@ -53,90 +53,181 @@ const InverterComponent: React.FC<InverterProps> = ({
       onClick={onSelect}
     >
       {/* Inverter Housing */}
-      <div className={`
-        relative w-full h-full
-        bg-gradient-to-br ${getStatusColor()}
-        border-2 border-slate-400
-        rounded-lg shadow-lg
-        overflow-hidden
-      `}>
-        {/* Main Case */}
-        <div className="absolute inset-1 bg-gradient-to-br from-slate-100 to-slate-200 rounded">
+      <div className="relative w-full h-full bg-gradient-to-br from-gray-800 via-gray-700 to-gray-900 rounded-xl shadow-2xl border-2 border-gray-600 overflow-hidden">
+        
+        {/* Metal Case with realistic finish */}
+        <div className="absolute inset-1 bg-gradient-to-br from-gray-200 via-gray-300 to-gray-400 rounded-lg shadow-inner">
           
-          {/* Display Screen */}
-          <div className="absolute top-2 left-2 right-2 h-6 bg-black rounded border border-slate-300">
-            {status === 'active' && (
-              <div className="absolute inset-0.5 bg-green-900 rounded flex items-center justify-center">
-                <span className="text-green-400 text-xs font-mono">
-                  {powerOutput}W
+          {/* Brushed metal texture */}
+          <div className="absolute inset-0 opacity-30" style={{
+            backgroundImage: `repeating-linear-gradient(90deg, transparent, transparent 1px, rgba(255,255,255,0.1) 1px, rgba(255,255,255,0.1) 2px)`
+          }} />
+
+          {/* Front Panel */}
+          <div className="absolute inset-2 bg-gradient-to-b from-gray-800 via-gray-900 to-black rounded border border-gray-600 shadow-lg">
+            
+            {/* LCD Display */}
+            <div className="absolute top-3 left-3 right-3 h-8 bg-black rounded border-2 border-gray-500 shadow-inner overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-b from-green-900 to-green-950">
+                {status === 'active' && (
+                  <>
+                    {/* Display background glow */}
+                    <div className="absolute inset-0 bg-green-400/10" />
+                    
+                    {/* Power output display */}
+                    <div className="absolute inset-1 flex items-center justify-center">
+                      <span className="text-green-400 text-sm font-mono font-bold tracking-wider drop-shadow-glow">
+                        {powerOutput}W
+                      </span>
+                    </div>
+                    
+                    {/* Display segments effect */}
+                    <div className="absolute top-0 left-0 right-0 h-px bg-green-400/30" />
+                    <div className="absolute bottom-0 left-0 right-0 h-px bg-green-400/30" />
+                  </>
+                )}
+                
+                {status === 'error' && (
+                  <div className="absolute inset-1 flex items-center justify-center">
+                    <span className="text-red-400 text-sm font-mono font-bold animate-pulse">
+                      ERROR
+                    </span>
+                  </div>
+                )}
+              </div>
+              
+              {/* Screen reflection */}
+              <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent" />
+            </div>
+
+            {/* Brand Logo Area */}
+            <div className="absolute top-12 left-3 right-3 h-4 flex items-center justify-center">
+              <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-3 py-1 rounded text-xs font-bold shadow-md">
+                PURE SINE WAVE
+              </div>
+            </div>
+
+            {/* Cooling Vents with realistic 3D effect */}
+            <div className="absolute top-18 left-4 right-4 space-y-1">
+              {Array.from({ length: 5 }, (_, i) => (
+                <div key={i} className="flex gap-1 justify-center">
+                  {Array.from({ length: 15 }, (_, j) => (
+                    <div 
+                      key={j} 
+                      className="w-1 h-1 bg-gradient-to-b from-gray-600 to-gray-800 rounded-full shadow-inner"
+                      style={{ transform: `translateY(${i % 2 ? '1px' : '0'})` }}
+                    />
+                  ))}
+                </div>
+              ))}
+            </div>
+
+            {/* Power Rating Badge */}
+            <div className="absolute top-3 right-3 bg-gradient-to-r from-orange-500 to-orange-600 text-white px-2 py-1 rounded text-xs font-bold shadow-md">
+              {specifications.power}W
+            </div>
+
+            {/* Status LED Panel */}
+            <div className="absolute bottom-12 left-3 flex gap-2">
+              {[
+                { label: 'PWR', active: status === 'active', color: 'green' },
+                { label: 'OUT', active: powerOutput > 0, color: 'blue' },
+                { label: 'FLT', active: status === 'error', color: 'red' }
+              ].map((led) => (
+                <div key={led.label} className="flex flex-col items-center gap-1">
+                  <div className={`w-2 h-2 rounded-full border border-gray-600 shadow-inner flex items-center justify-center ${
+                    led.active 
+                      ? `bg-${led.color}-400 shadow-${led.color}-300 shadow-lg animate-pulse` 
+                      : 'bg-gray-700'
+                  }`}>
+                    {led.active && (
+                      <div className={`w-1 h-1 rounded-full bg-${led.color}-200`} />
+                    )}
+                  </div>
+                  <span className="text-xs text-gray-300 font-mono">{led.label}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Load Bar with 3D effect */}
+            <div className="absolute bottom-6 left-3 right-3 h-3 bg-gray-800 rounded-full border border-gray-600 shadow-inner overflow-hidden">
+              <div className="absolute inset-0.5 bg-gray-700 rounded-full">
+                <div 
+                  className="h-full bg-gradient-to-r from-blue-400 via-blue-500 to-blue-600 rounded-full shadow-lg transition-all duration-500"
+                  style={{ width: `${Math.min(getLoadPercentage(), 100)}%` }}
+                >
+                  <div className="absolute inset-0 bg-gradient-to-t from-transparent to-white/30 rounded-full" />
+                </div>
+              </div>
+              
+              {/* Load percentage text */}
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="text-white text-xs font-bold drop-shadow-sm">
+                  {getLoadPercentage()}%
                 </span>
               </div>
-            )}
+            </div>
+
+            {/* Efficiency Rating */}
+            <div className="absolute bottom-2 right-3 bg-gradient-to-r from-green-600 to-green-700 text-white px-2 py-1 rounded text-xs font-bold shadow-md">
+              η {specifications.efficiency}%
+            </div>
           </div>
 
-          {/* Cooling Vents */}
-          <div className="absolute top-10 left-2 right-2 space-y-0.5">
-            {Array.from({ length: 4 }, (_, i) => (
-              <div key={i} className="flex gap-0.5">
-                {Array.from({ length: 12 }, (_, j) => (
-                  <div key={j} className="w-1 h-0.5 bg-slate-400 rounded-full" />
-                ))}
+          {/* Terminal Block Housing */}
+          <div className="absolute bottom-0 left-0 right-0 h-4 bg-gradient-to-t from-gray-600 to-gray-500 border-t border-gray-400">
+            
+            {/* DC Input Terminals */}
+            <div className="absolute bottom-0 left-4 transform translate-y-1">
+              <div className="flex gap-2">
+                <div className="relative">
+                  <div className="w-3 h-3 bg-gradient-to-br from-red-400 to-red-600 rounded border border-red-700 shadow-md" title="DC Positive" />
+                  <div className="absolute inset-0.5 bg-red-300 rounded" />
+                  <span className="absolute -top-3 left-1/2 transform -translate-x-1/2 text-xs text-gray-700 font-bold">+</span>
+                </div>
+                <div className="relative">
+                  <div className="w-3 h-3 bg-gradient-to-br from-gray-700 to-black rounded border border-gray-800 shadow-md" title="DC Negative" />
+                  <div className="absolute inset-0.5 bg-gray-600 rounded" />
+                  <span className="absolute -top-3 left-1/2 transform -translate-x-1/2 text-xs text-gray-700 font-bold">-</span>
+                </div>
               </div>
-            ))}
-          </div>
-
-          {/* Power Rating Label */}
-          <div className="absolute top-2 right-2 bg-blue-600 text-white px-1 py-0.5 rounded text-xs font-bold">
-            {specifications.power}W
-          </div>
-
-          {/* Status LEDs */}
-          <div className="absolute bottom-8 left-2 flex gap-1">
-            <div className={`w-1.5 h-1.5 rounded-full ${
-              status === 'active' ? 'bg-green-400' : 'bg-gray-400'
-            }`} title="Power" />
-            <div className={`w-1.5 h-1.5 rounded-full ${
-              powerOutput > 0 ? 'bg-blue-400' : 'bg-gray-400'
-            }`} title="Output" />
-            <div className={`w-1.5 h-1.5 rounded-full ${
-              status === 'error' ? 'bg-red-400' : 'bg-gray-400'
-            }`} title="Fault" />
-          </div>
-
-          {/* Load Percentage Bar */}
-          <div className="absolute bottom-4 left-2 right-2 h-1.5 bg-slate-300 rounded">
-            <div 
-              className="h-full bg-blue-500 rounded transition-all duration-300"
-              style={{ width: `${Math.min(getLoadPercentage(), 100)}%` }}
-            />
-          </div>
-
-          {/* Input/Output Terminals */}
-          <div className="absolute bottom-0 left-1 transform translate-y-1">
-            <div className="flex gap-1">
-              <div className="w-1.5 h-1.5 bg-red-500 rounded" title="DC+" />
-              <div className="w-1.5 h-1.5 bg-black rounded" title="DC-" />
             </div>
-          </div>
-          
-          <div className="absolute bottom-0 right-1 transform translate-y-1">
-            <div className="flex gap-1">
-              <div className="w-1.5 h-1.5 bg-orange-500 rounded" title="AC L" />
-              <div className="w-1.5 h-1.5 bg-blue-500 rounded" title="AC N" />
-              <div className="w-1.5 h-1.5 bg-green-500 rounded" title="GND" />
+            
+            {/* AC Output Terminals */}
+            <div className="absolute bottom-0 right-4 transform translate-y-1">
+              <div className="flex gap-1">
+                <div className="relative">
+                  <div className="w-2.5 h-2.5 bg-gradient-to-br from-orange-400 to-orange-600 rounded border border-orange-700 shadow-md" title="AC Live" />
+                  <span className="absolute -top-3 left-1/2 transform -translate-x-1/2 text-xs text-gray-700 font-bold">L</span>
+                </div>
+                <div className="relative">
+                  <div className="w-2.5 h-2.5 bg-gradient-to-br from-blue-400 to-blue-600 rounded border border-blue-700 shadow-md" title="AC Neutral" />
+                  <span className="absolute -top-3 left-1/2 transform -translate-x-1/2 text-xs text-gray-700 font-bold">N</span>
+                </div>
+                <div className="relative">
+                  <div className="w-2.5 h-2.5 bg-gradient-to-br from-green-400 to-green-600 rounded border border-green-700 shadow-md" title="Ground" />
+                  <span className="absolute -top-3 left-1/2 transform -translate-x-1/2 text-xs text-gray-700 font-bold">⏚</span>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Efficiency Badge */}
-          <div className="absolute top-10 right-2 bg-white/90 px-1 py-0.5 rounded text-xs">
-            <span className={getEfficiencyColor()}>
-              {specifications.efficiency}%
-            </span>
-          </div>
-
-          {/* Operation Animation */}
+          {/* Operation Glow Effect */}
           {status === 'active' && powerOutput > 0 && (
-            <div className="absolute inset-0 bg-blue-300/10 animate-pulse" />
+            <>
+              <div className="absolute inset-0 bg-gradient-radial from-blue-200/20 via-transparent to-transparent animate-pulse" />
+              <div className="absolute inset-4 bg-gradient-to-t from-blue-100/10 to-transparent animate-pulse" />
+            </>
+          )}
+
+          {/* Cooling Fan (when active) */}
+          {status === 'active' && powerOutput > (specifications.power * 0.7) && (
+            <div className="absolute top-20 right-3 w-6 h-6 border-2 border-gray-600 rounded-full bg-gray-800 flex items-center justify-center">
+              <div className="w-4 h-4 border border-gray-500 rounded-full animate-spin">
+                <div className="absolute inset-1 border-t border-gray-400 rounded-full" />
+                <div className="absolute inset-1 border-r border-gray-400 rounded-full" />
+              </div>
+            </div>
           )}
         </div>
       </div>

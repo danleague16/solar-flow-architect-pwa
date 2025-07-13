@@ -58,105 +58,205 @@ const ChargeControllerComponent: React.FC<ChargeControllerProps> = ({
       }}
       onClick={onSelect}
     >
-      {/* Controller Housing */}
-      <div className={`
-        relative w-full h-full
-        bg-gradient-to-br ${getStatusColor()}
-        border-2 border-slate-400
-        rounded-lg shadow-lg
-        overflow-hidden
-      `}>
-        {/* Main Case */}
-        <div className="absolute inset-1 bg-gradient-to-br from-slate-100 to-slate-200 rounded">
+      {/* MPPT Charge Controller Housing */}
+      <div className="relative w-full h-full bg-gradient-to-br from-gray-800 via-gray-700 to-gray-900 rounded-xl shadow-2xl border-2 border-gray-600 overflow-hidden">
+        
+        {/* Aluminum Case */}
+        <div className="absolute inset-1 bg-gradient-to-br from-gray-200 via-gray-300 to-gray-400 rounded-lg shadow-inner">
           
-          {/* Digital Display */}
-          <div className="absolute top-2 left-2 right-2 h-8 bg-black rounded border border-slate-300">
-            {status === 'active' || status === 'charging' ? (
-              <div className="absolute inset-0.5 bg-blue-900 rounded flex items-center justify-between px-2">
-                <span className="text-green-400 text-xs font-mono">
-                  {chargingPower}W
-                </span>
-                <span className="text-yellow-400 text-xs font-mono">
-                  {specifications.voltage}V
-                </span>
-                <span className="text-cyan-400 text-xs font-mono">
-                  {(chargingPower / (specifications.voltage || 12)).toFixed(1)}A
-                </span>
+          {/* Brushed aluminum texture */}
+          <div className="absolute inset-0 opacity-20" style={{
+            backgroundImage: `repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255,255,255,0.1) 2px, rgba(255,255,255,0.1) 4px)`
+          }} />
+
+          {/* Front Panel */}
+          <div className="absolute inset-2 bg-gradient-to-b from-gray-800 via-gray-900 to-black rounded border border-gray-600 shadow-lg">
+            
+            {/* LCD Display with realistic design */}
+            <div className="absolute top-3 left-3 right-3 h-10 bg-black rounded border-2 border-gray-500 shadow-inner overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-b from-blue-900 to-blue-950">
+                {(status === 'active' || status === 'charging') && (
+                  <>
+                    {/* Display backlight */}
+                    <div className="absolute inset-0 bg-blue-400/10" />
+                    
+                    {/* Multi-line display */}
+                    <div className="absolute inset-1 flex flex-col justify-center gap-px">
+                      <div className="flex justify-between items-center">
+                        <span className="text-blue-400 text-xs font-mono font-bold">
+                          {getControllerType()}
+                        </span>
+                        <span className="text-green-400 text-xs font-mono">
+                          {chargingPower}W
+                        </span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-yellow-400 text-xs font-mono">
+                          {specifications.voltage}V
+                        </span>
+                        <span className="text-cyan-400 text-xs font-mono">
+                          {(chargingPower / (specifications.voltage || 12)).toFixed(1)}A
+                        </span>
+                      </div>
+                    </div>
+                    
+                    {/* Display segments */}
+                    <div className="absolute top-0 left-0 right-0 h-px bg-blue-400/30" />
+                    <div className="absolute bottom-0 left-0 right-0 h-px bg-blue-400/30" />
+                  </>
+                )}
+                
+                {status === 'inactive' && (
+                  <div className="absolute inset-1 flex items-center justify-center">
+                    <span className="text-gray-600 text-xs font-mono">
+                      STANDBY
+                    </span>
+                  </div>
+                )}
+                
+                {status === 'error' && (
+                  <div className="absolute inset-1 flex items-center justify-center">
+                    <span className="text-red-400 text-xs font-mono font-bold animate-pulse">
+                      FAULT
+                    </span>
+                  </div>
+                )}
               </div>
-            ) : (
-              <div className="absolute inset-0.5 bg-gray-800 rounded flex items-center justify-center">
-                <span className="text-gray-500 text-xs">OFF</span>
+              
+              {/* Screen reflection */}
+              <div className="absolute inset-0 bg-gradient-to-br from-white/15 via-transparent to-transparent" />
+            </div>
+
+            {/* Brand Badge */}
+            <div className="absolute top-14 left-3 right-3 h-4 flex items-center justify-center">
+              <div className="bg-gradient-to-r from-green-600 to-green-700 text-white px-3 py-1 rounded text-xs font-bold shadow-md">
+                MAXIMUM POWER POINT TRACKING
               </div>
-            )}
-          </div>
+            </div>
 
-          {/* Controller Type Badge */}
-          <div className="absolute top-2 right-2 bg-purple-600 text-white px-1.5 py-0.5 rounded text-xs font-bold">
-            {getControllerType()}
-          </div>
+            {/* Solar Input Status Panel */}
+            <div className="absolute top-20 left-3 flex flex-col items-center gap-1">
+              <div className={`w-3 h-3 rounded-full border-2 border-gray-600 shadow-inner flex items-center justify-center ${
+                chargingPower > 0 ? 'bg-yellow-400 shadow-yellow-300 shadow-lg animate-pulse' : 'bg-gray-700'
+              }`}>
+                {chargingPower > 0 && (
+                  <div className="w-1.5 h-1.5 rounded-full bg-yellow-200" />
+                )}
+              </div>
+              <span className="text-xs text-gray-300 font-mono">PV</span>
+              <span className="text-xs text-blue-400 font-mono">{chargingPower.toFixed(0)}W</span>
+            </div>
 
-          {/* Heat Sink Fins */}
-          <div className="absolute top-12 left-1 right-1 space-y-0.5">
-            {Array.from({ length: 6 }, (_, i) => (
-              <div key={i} className="h-1 bg-gradient-to-r from-slate-300 to-slate-400 rounded-full" />
-            ))}
-          </div>
+            {/* Battery Output Status Panel */}
+            <div className="absolute top-20 right-3 flex flex-col items-center gap-1">
+              <div className={`w-3 h-3 rounded-full border-2 border-gray-600 shadow-inner flex items-center justify-center ${
+                status === 'charging' ? 'bg-green-400 shadow-green-300 shadow-lg animate-pulse' : 'bg-gray-700'
+              }`}>
+                {status === 'charging' && (
+                  <div className="w-1.5 h-1.5 rounded-full bg-green-200" />
+                )}
+              </div>
+              <span className="text-xs text-gray-300 font-mono">BAT</span>
+              <span className="text-xs text-green-400 font-mono">{(chargingPower / (specifications.voltage || 12)).toFixed(1)}A</span>
+            </div>
 
-          {/* Status LEDs */}
-          <div className="absolute bottom-8 left-2 flex gap-1">
-            <div className={`w-1.5 h-1.5 rounded-full ${
-              status === 'active' || status === 'charging' ? 'bg-green-400' : 'bg-gray-400'
-            }`} title="Power" />
-            <div className={`w-1.5 h-1.5 rounded-full ${
-              status === 'charging' ? 'bg-blue-400 animate-pulse' : 'bg-gray-400'
-            }`} title="Charging" />
-            <div className={`w-1.5 h-1.5 rounded-full ${
-              chargingPower > (specifications.power || 0) * 0.8 ? 'bg-yellow-400' : 'bg-gray-400'
-            }`} title="Load" />
-            <div className={`w-1.5 h-1.5 rounded-full ${
-              status === 'error' ? 'bg-red-400' : 'bg-gray-400'
-            }`} title="Fault" />
-          </div>
+            {/* Charging Mode Display */}
+            <div className="absolute bottom-8 left-3 right-3 text-center">
+              <div className="bg-gradient-to-r from-purple-600 to-purple-700 text-white px-3 py-1 rounded text-xs font-bold shadow-md">
+                {status === 'charging' ? 'BULK' : status === 'active' ? 'FLOAT' : 'STANDBY'}
+              </div>
+            </div>
 
-          {/* Power Rating */}
-          <div className="absolute top-12 right-2 bg-white/90 px-1 py-0.5 rounded text-xs font-medium">
-            {specifications.current}A
-          </div>
+            {/* Power Rating Badge */}
+            <div className="absolute top-3 right-3 bg-gradient-to-r from-orange-500 to-orange-600 text-white px-2 py-1 rounded text-xs font-bold shadow-md">
+              {specifications.current}A
+            </div>
 
-          {/* Charging Progress Bar */}
-          <div className="absolute bottom-4 left-2 right-2 h-1.5 bg-slate-300 rounded">
-            <div 
-              className="h-full bg-green-500 rounded transition-all duration-300"
-              style={{ width: `${Math.min(getChargingPercentage(), 100)}%` }}
-            />
-          </div>
+            {/* Efficiency Rating */}
+            <div className="absolute bottom-2 right-3 bg-gradient-to-r from-green-600 to-green-700 text-white px-2 py-1 rounded text-xs font-bold shadow-md">
+              η{specifications.efficiency}%
+            </div>
 
-          {/* Terminal Connections */}
-          <div className="absolute bottom-0 left-1 transform translate-y-1">
-            <div className="flex gap-1">
-              <div className="w-1.5 h-1.5 bg-red-500 rounded" title="PV+" />
-              <div className="w-1.5 h-1.5 bg-black rounded" title="PV-" />
+            {/* Heat Sink Fins */}
+            <div className="absolute bottom-12 left-4 right-4 flex justify-center gap-px">
+              {Array.from({ length: 8 }, (_, i) => (
+                <div key={i} className="w-1 h-4 bg-gradient-to-t from-gray-600 to-gray-500 shadow-inner" />
+              ))}
+            </div>
+
+            {/* Status LED Panel */}
+            <div className="absolute bottom-16 left-3 flex gap-2">
+              {[
+                { label: 'PWR', active: status === 'active' || status === 'charging', color: 'green' },
+                { label: 'CHG', active: status === 'charging', color: 'blue' },
+                { label: 'LOAD', active: chargingPower > (specifications.power || 0) * 0.8, color: 'yellow' },
+                { label: 'FLT', active: status === 'error', color: 'red' }
+              ].map((led) => (
+                <div key={led.label} className="flex flex-col items-center gap-1">
+                  <div className={`w-2 h-2 rounded-full border border-gray-600 shadow-inner flex items-center justify-center ${
+                    led.active 
+                      ? `bg-${led.color}-400 shadow-${led.color}-300 shadow-lg ${led.active && led.label === 'CHG' ? 'animate-pulse' : ''}` 
+                      : 'bg-gray-700'
+                  }`}>
+                    {led.active && (
+                      <div className={`w-1 h-1 rounded-full bg-${led.color}-200`} />
+                    )}
+                  </div>
+                  <span className="text-xs text-gray-300 font-mono">{led.label}</span>
+                </div>
+              ))}
             </div>
           </div>
-          
-          <div className="absolute bottom-0 right-1 transform translate-y-1">
-            <div className="flex gap-1">
-              <div className="w-1.5 h-1.5 bg-red-600 rounded" title="BAT+" />
-              <div className="w-1.5 h-1.5 bg-black rounded" title="BAT-" />
+
+          {/* Terminal Block */}
+          <div className="absolute bottom-0 left-0 right-0 h-4 bg-gradient-to-t from-gray-600 to-gray-500 border-t border-gray-400">
+            
+            {/* PV Input Terminals */}
+            <div className="absolute bottom-0 left-4 transform translate-y-1">
+              <div className="flex gap-2">
+                <div className="relative">
+                  <div className="w-3 h-3 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded border border-yellow-700 shadow-md" title="PV Positive" />
+                  <div className="absolute inset-0.5 bg-yellow-300 rounded" />
+                  <span className="absolute -top-3 left-1/2 transform -translate-x-1/2 text-xs text-gray-700 font-bold">☀+</span>
+                </div>
+                <div className="relative">
+                  <div className="w-3 h-3 bg-gradient-to-br from-gray-700 to-black rounded border border-gray-800 shadow-md" title="PV Negative" />
+                  <div className="absolute inset-0.5 bg-gray-600 rounded" />
+                  <span className="absolute -top-3 left-1/2 transform -translate-x-1/2 text-xs text-gray-700 font-bold">☀-</span>
+                </div>
+              </div>
+            </div>
+            
+            {/* Battery Output Terminals */}
+            <div className="absolute bottom-0 right-4 transform translate-y-1">
+              <div className="flex gap-2">
+                <div className="relative">
+                  <div className="w-3 h-3 bg-gradient-to-br from-red-400 to-red-600 rounded border border-red-700 shadow-md" title="Battery Positive" />
+                  <div className="absolute inset-0.5 bg-red-300 rounded" />
+                  <span className="absolute -top-3 left-1/2 transform -translate-x-1/2 text-xs text-gray-700 font-bold">🔋+</span>
+                </div>
+                <div className="relative">
+                  <div className="w-3 h-3 bg-gradient-to-br from-gray-700 to-black rounded border border-gray-800 shadow-md" title="Battery Negative" />
+                  <div className="absolute inset-0.5 bg-gray-600 rounded" />
+                  <span className="absolute -top-3 left-1/2 transform -translate-x-1/2 text-xs text-gray-700 font-bold">🔋-</span>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* MPPT Tracking Animation */}
-          {subType === 'mppt-controller' && status === 'charging' && (
-            <div className="absolute inset-0 bg-blue-300/10 animate-pulse" />
+          {/* Charging Animation Effect */}
+          {status === 'charging' && (
+            <>
+              <div className="absolute inset-0 bg-gradient-radial from-green-200/20 via-transparent to-transparent animate-pulse" />
+              {/* Power flow indication */}
+              <div className="absolute top-1/2 left-1/4 right-1/4 h-px bg-gradient-to-r from-yellow-400 via-green-400 to-red-400 animate-pulse" />
+            </>
           )}
 
-          {/* Efficiency Rating */}
-          <div className="absolute bottom-8 right-2 bg-white/90 px-1 py-0.5 rounded text-xs">
-            <span className={getEfficiencyColor()}>
-              η {specifications.efficiency}%
-            </span>
-          </div>
+          {/* Temperature indicator (if hot) */}
+          {status === 'active' && chargingPower > (specifications.current * 15) && (
+            <div className="absolute top-18 right-3 w-2 h-2 bg-orange-400 rounded-full animate-pulse" title="High temperature" />
+          )}
         </div>
       </div>
 
