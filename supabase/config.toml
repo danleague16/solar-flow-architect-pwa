@@ -5,3 +5,9 @@ verify_jwt = false
 
 [functions.nrel-pvwatts]
 verify_jwt = false
+
+[functions.nrel-wind-resource]
+verify_jwt = false
+
+[functions.nrel-climate-data]
+verify_jwt = false

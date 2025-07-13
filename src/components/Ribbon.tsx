@@ -169,15 +169,27 @@ const Ribbon: React.FC<RibbonProps> = ({ activeTab, onTabChange, onToolSelect })
             <Separator orientation="vertical" className="h-12" />
             
             <div className="flex flex-col items-center gap-1">
+              <div className="text-xs text-muted-foreground mb-1">Environment</div>
+              <div className="flex gap-1">
+                <Button variant="ghost" size="sm" className="ribbon-group" onClick={() => onToolSelect('wind-analysis')}>
+                  <TrendingUp className="h-4 w-4" />
+                  <span className="text-xs">Wind</span>
+                </Button>
+                <Button variant="ghost" size="sm" className="ribbon-group" onClick={() => onToolSelect('climate-analysis')}>
+                  <BarChart3 className="h-4 w-4" />
+                  <span className="text-xs">Climate</span>
+                </Button>
+              </div>
+            </div>
+            
+            <Separator orientation="vertical" className="h-12" />
+            
+            <div className="flex flex-col items-center gap-1">
               <div className="text-xs text-muted-foreground mb-1">Performance</div>
               <div className="flex gap-1">
                 <Button variant="ghost" size="sm" className="ribbon-group" onClick={() => onToolSelect('performance-analysis')}>
                   <TrendingUp className="h-4 w-4" />
                   <span className="text-xs">NREL Analysis</span>
-                </Button>
-                <Button variant="ghost" size="sm" className="ribbon-group" onClick={() => onToolSelect('energy-flow')}>
-                  <BarChart3 className="h-4 w-4" />
-                  <span className="text-xs">Energy Flow</span>
                 </Button>
               </div>
             </div>

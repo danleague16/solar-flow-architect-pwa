@@ -12,6 +12,8 @@ import LoadCalculator from '@/components/LoadCalculator';
 import { LocationPicker } from '@/components/LocationPicker';
 import { SolarResourceDataComponent } from '@/components/SolarResourceData';
 import { SystemPerformanceAnalyzer } from '@/components/SystemPerformanceAnalyzer';
+import WindResourceAnalyzer from '@/components/WindResourceAnalyzer';
+import ClimateAnalyzer from '@/components/ClimateAnalyzer';
 import { 
   Play, Square, Sun, Moon, Settings, 
   Maximize2, Minimize2, Save, Bell 
@@ -31,6 +33,8 @@ const Index = () => {
   const [solarResourceData, setSolarResourceData] = useState(null);
   const [showLocationPicker, setShowLocationPicker] = useState(false);
   const [showSolarResource, setShowSolarResource] = useState(false);
+  const [showWindAnalysis, setShowWindAnalysis] = useState(false);
+  const [showClimateAnalysis, setShowClimateAnalysis] = useState(false);
   const [showPerformanceAnalysis, setShowPerformanceAnalysis] = useState(false);
 
   // Simulation data
@@ -100,12 +104,46 @@ const Index = () => {
       case 'location-picker':
         setShowLocationPicker(true);
         setShowSolarResource(false);
+        setShowWindAnalysis(false);
+        setShowClimateAnalysis(false);
         setShowPerformanceAnalysis(false);
         break;
       case 'solar-resource':
         if (selectedLocation) {
           setShowSolarResource(true);
           setShowLocationPicker(false);
+          setShowWindAnalysis(false);
+          setShowClimateAnalysis(false);
+          setShowPerformanceAnalysis(false);
+        } else {
+          toast({
+            title: "Location Required",
+            description: "Please set a location first using the Location Picker.",
+            variant: "destructive"
+          });
+        }
+        break;
+      case 'wind-analysis':
+        if (selectedLocation) {
+          setShowWindAnalysis(true);
+          setShowLocationPicker(false);
+          setShowSolarResource(false);
+          setShowClimateAnalysis(false);
+          setShowPerformanceAnalysis(false);
+        } else {
+          toast({
+            title: "Location Required",
+            description: "Please set a location first using the Location Picker.",
+            variant: "destructive"
+          });
+        }
+        break;
+      case 'climate-analysis':
+        if (selectedLocation) {
+          setShowClimateAnalysis(true);
+          setShowLocationPicker(false);
+          setShowSolarResource(false);
+          setShowWindAnalysis(false);
           setShowPerformanceAnalysis(false);
         } else {
           toast({
@@ -120,6 +158,8 @@ const Index = () => {
           setShowPerformanceAnalysis(true);
           setShowLocationPicker(false);
           setShowSolarResource(false);
+          setShowWindAnalysis(false);
+          setShowClimateAnalysis(false);
         } else {
           toast({
             title: "Location Required",
@@ -292,6 +332,40 @@ const Index = () => {
             <Button 
               variant="outline" 
               onClick={() => setShowSolarResource(false)}
+              className="w-full mt-4"
+            >
+              Close
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {showWindAnalysis && (
+        <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <WindResourceAnalyzer 
+              location={selectedLocation}
+            />
+            <Button 
+              variant="outline" 
+              onClick={() => setShowWindAnalysis(false)}
+              className="w-full mt-4"
+            >
+              Close
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {showClimateAnalysis && (
+        <div className="fixed inset-0 bg-background/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <ClimateAnalyzer 
+              location={selectedLocation}
+            />
+            <Button 
+              variant="outline" 
+              onClick={() => setShowClimateAnalysis(false)}
               className="w-full mt-4"
             >
               Close
