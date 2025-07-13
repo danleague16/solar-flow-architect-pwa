@@ -7,6 +7,7 @@ import { toast } from '@/hooks/use-toast';
 import Ribbon from '@/components/Ribbon';
 import Workspace from '@/components/Workspace';
 import LeftSidebar from '@/components/LeftSidebar';
+import ComponentPalette from '@/components/ComponentPalette';
 import RightSidebar from '@/components/RightSidebar';
 import LoadCalculator from '@/components/LoadCalculator';
 import { LocationPicker } from '@/components/LocationPicker';
@@ -243,7 +244,7 @@ const Index = () => {
       {/* Main Content Area */}
       <div className="flex-1 flex overflow-hidden">
         {/* Left Sidebar - Component Library */}
-        <LeftSidebar onComponentSelect={handleComponentSelect} />
+        <ComponentPalette onComponentSelect={handleComponentSelect} selectedTool={selectedTool} />
 
         {/* Central Workspace */}
         <div className="flex-1 flex flex-col">
