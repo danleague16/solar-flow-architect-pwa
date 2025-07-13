@@ -71,92 +71,138 @@ const SolarPanelComponent: React.FC<SolarPanelProps> = ({
       }}
       onClick={onSelect}
     >
-      {/* Solar Panel Frame */}
-      <div className="relative w-full h-full bg-gradient-to-br from-gray-300 via-gray-200 to-gray-400 rounded-lg shadow-2xl border-2 border-gray-300 overflow-hidden">
-        {/* Tempered Glass Surface */}
-        <div className="absolute inset-1 bg-gradient-to-br from-slate-100/20 to-slate-200/40 rounded-md backdrop-blur-sm">
+      {/* Solar Panel Frame - More Realistic */}
+      <div className="relative w-full h-full bg-gradient-to-br from-aluminum via-silver to-aluminum rounded-lg shadow-2xl border-4 border-aluminum overflow-hidden transform perspective-1000">
+        
+        {/* 3D Frame Effect */}
+        <div className="absolute inset-0 bg-gradient-to-br from-aluminum/40 to-gray-600/60 rounded-lg" 
+             style={{
+               background: `
+                 linear-gradient(135deg, #e5e5e5 0%, #d1d5db 15%, #9ca3af 85%, #6b7280 100%),
+                 linear-gradient(45deg, rgba(255,255,255,0.3) 0%, transparent 50%, rgba(0,0,0,0.1) 100%)
+               `
+             }}>
           
-          {/* Anti-reflective coating effect */}
-          <div className="absolute inset-0 bg-gradient-to-tr from-blue-100/30 via-transparent to-purple-100/20 rounded-md" />
-          
-          {/* Solar Cells Grid with realistic spacing */}
-          <div className="absolute inset-3 flex flex-col gap-1 p-1">
-            {getPanelGrid()}
-          </div>
-
-          {/* Aluminum Frame Edges */}
-          <div className="absolute inset-0 rounded-md">
-            {/* Top edge */}
-            <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-b from-gray-200 to-gray-300 border-b border-gray-400" />
-            {/* Bottom edge */}
-            <div className="absolute bottom-0 left-0 right-0 h-2 bg-gradient-to-t from-gray-200 to-gray-300 border-t border-gray-400" />
-            {/* Left edge */}
-            <div className="absolute left-0 top-0 bottom-0 w-2 bg-gradient-to-r from-gray-200 to-gray-300 border-r border-gray-400" />
-            {/* Right edge */}
-            <div className="absolute right-0 top-0 bottom-0 w-2 bg-gradient-to-l from-gray-200 to-gray-300 border-l border-gray-400" />
-          </div>
-
-          {/* Junction Box - More realistic */}
-          <div className="absolute bottom-2 right-2 w-6 h-4 bg-gradient-to-b from-gray-700 to-gray-900 rounded border border-gray-500 shadow-md">
-            <div className="absolute inset-0.5 bg-gray-800 rounded-sm">
-              <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-2 h-1 bg-gray-600 rounded-t" />
+          {/* Realistic Tempered Glass Surface with Anti-Reflective Coating */}
+          <div className="absolute inset-2 bg-gradient-to-br from-slate-800/90 via-slate-700/95 to-slate-900/90 rounded-md shadow-inner"
+               style={{
+                 background: `
+                   linear-gradient(135deg, #1e293b 0%, #334155 20%, #475569 50%, #1e293b 100%),
+                   linear-gradient(45deg, rgba(59, 130, 246, 0.1) 0%, transparent 30%, rgba(147, 51, 234, 0.05) 70%, transparent 100%)
+                 `
+               }}>
+            
+            {/* High-Detail Solar Cells Grid */}
+            <div className="absolute inset-3 grid grid-cols-6 gap-0.5 p-1">
+              {getPanelGrid()}
             </div>
-          </div>
 
-          {/* Bypass Diodes indicator */}
-          <div className="absolute bottom-2 left-2 flex gap-1">
-            {Array.from({ length: 3 }, (_, i) => (
-              <div key={i} className="w-1 h-1 bg-red-400 rounded-full shadow-sm" />
-            ))}
-          </div>
-
-          {/* Connection Cables */}
-          <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-2">
-            <div className="flex gap-2">
-              {/* Positive cable */}
-              <div className="relative">
-                <div className="w-3 h-3 bg-red-600 rounded-full border-2 border-red-800 shadow-md" title="MC4 Positive" />
-                <div className="absolute top-full left-1/2 w-0.5 h-4 bg-red-500 transform -translate-x-1/2" />
-              </div>
-              {/* Negative cable */}
-              <div className="relative">
-                <div className="w-3 h-3 bg-black rounded-full border-2 border-gray-700 shadow-md" title="MC4 Negative" />
-                <div className="absolute top-full left-1/2 w-0.5 h-4 bg-black transform -translate-x-1/2" />
+            {/* Realistic Junction Box */}
+            <div className="absolute bottom-3 right-3 w-8 h-6 bg-gradient-to-b from-gray-800 via-gray-900 to-black rounded-sm border border-gray-600 shadow-lg transform rotate-1">
+              <div className="absolute inset-0.5 bg-gradient-to-b from-gray-700 to-gray-900 rounded-sm">
+                {/* Junction Box Details */}
+                <div className="absolute top-0.5 left-1/2 transform -translate-x-1/2 w-3 h-1 bg-gray-600 rounded-full" />
+                <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-4 h-1.5 bg-gray-600 rounded-t-sm" />
+                {/* Drainage Holes */}
+                <div className="absolute bottom-0.5 left-1 w-0.5 h-0.5 bg-gray-400 rounded-full" />
+                <div className="absolute bottom-0.5 right-1 w-0.5 h-0.5 bg-gray-400 rounded-full" />
               </div>
             </div>
+
+            {/* Realistic MC4 Connectors with Cables */}
+            <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-3 flex gap-3">
+              {/* Positive MC4 Connector */}
+              <div className="relative">
+                <div className="w-4 h-4 bg-gradient-to-br from-red-600 via-red-700 to-red-800 rounded-full border-2 border-red-900 shadow-lg" title="MC4 Positive">
+                  <div className="absolute inset-1 bg-gradient-to-br from-red-500 to-red-700 rounded-full" />
+                  <div className="absolute top-1 left-1 w-1 h-1 bg-red-300 rounded-full" />
+                </div>
+                <div className="absolute top-full left-1/2 w-1 h-6 bg-gradient-to-b from-red-600 to-red-800 transform -translate-x-1/2 rounded-b-full" />
+              </div>
+              
+              {/* Negative MC4 Connector */}
+              <div className="relative">
+                <div className="w-4 h-4 bg-gradient-to-br from-gray-800 via-black to-gray-900 rounded-full border-2 border-gray-700 shadow-lg" title="MC4 Negative">
+                  <div className="absolute inset-1 bg-gradient-to-br from-gray-700 to-black rounded-full" />
+                  <div className="absolute top-1 left-1 w-1 h-1 bg-gray-500 rounded-full" />
+                </div>
+                <div className="absolute top-full left-1/2 w-1 h-6 bg-gradient-to-b from-gray-800 to-black transform -translate-x-1/2 rounded-b-full" />
+              </div>
+            </div>
+
+            {/* Aluminum Frame Rails - More Detailed */}
+            <div className="absolute inset-0 rounded-md pointer-events-none">
+              {/* Top Rail */}
+              <div className="absolute top-0 left-0 right-0 h-3 bg-gradient-to-b from-aluminum via-silver to-aluminum border-b border-gray-400 shadow-inner"
+                   style={{ background: 'linear-gradient(180deg, #f3f4f6 0%, #e5e7eb 50%, #d1d5db 100%)' }}>
+                <div className="absolute inset-x-2 top-1 h-0.5 bg-gray-400 rounded-full" />
+              </div>
+              
+              {/* Bottom Rail */}
+              <div className="absolute bottom-0 left-0 right-0 h-3 bg-gradient-to-t from-aluminum via-silver to-aluminum border-t border-gray-400 shadow-inner"
+                   style={{ background: 'linear-gradient(0deg, #f3f4f6 0%, #e5e7eb 50%, #d1d5db 100%)' }}>
+                <div className="absolute inset-x-2 bottom-1 h-0.5 bg-gray-400 rounded-full" />
+              </div>
+              
+              {/* Left Rail */}
+              <div className="absolute left-0 top-0 bottom-0 w-3 bg-gradient-to-r from-aluminum via-silver to-aluminum border-r border-gray-400 shadow-inner"
+                   style={{ background: 'linear-gradient(90deg, #f3f4f6 0%, #e5e7eb 50%, #d1d5db 100%)' }}>
+                <div className="absolute inset-y-2 left-1 w-0.5 bg-gray-400 rounded-full" />
+              </div>
+              
+              {/* Right Rail */}
+              <div className="absolute right-0 top-0 bottom-0 w-3 bg-gradient-to-l from-aluminum via-silver to-aluminum border-l border-gray-400 shadow-inner"
+                   style={{ background: 'linear-gradient(270deg, #f3f4f6 0%, #e5e7eb 50%, #d1d5db 100%)' }}>
+                <div className="absolute inset-y-2 right-1 w-0.5 bg-gray-400 rounded-full" />
+              </div>
+            </div>
+
+            {/* Power Generation Animation */}
+            {status === 'generating' && (
+              <div className="absolute inset-0 pointer-events-none">
+                <div className="absolute inset-0 bg-gradient-radial from-yellow-300/30 via-yellow-400/20 to-transparent animate-pulse" />
+                <div className="absolute inset-2 bg-gradient-to-br from-yellow-200/20 via-blue-200/10 to-transparent animate-pulse duration-1000" />
+                {/* Energy Sparkles */}
+                <div className="absolute top-4 left-4 w-1 h-1 bg-yellow-400 rounded-full animate-ping" />
+                <div className="absolute top-8 right-6 w-1 h-1 bg-blue-400 rounded-full animate-ping delay-300" />
+                <div className="absolute bottom-6 left-8 w-1 h-1 bg-green-400 rounded-full animate-ping delay-700" />
+              </div>
+            )}
+
+            {/* Brand/Model Label - More Realistic */}
+            <div className="absolute top-3 left-3 bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800 text-white px-3 py-1 rounded-md text-xs font-bold shadow-lg border border-blue-900">
+              <div className="flex items-center gap-1">
+                <div className="w-2 h-2 bg-white rounded-full opacity-80" />
+                {specifications.power}W
+              </div>
+            </div>
+
+            {/* Efficiency Badge */}
+            <div className="absolute top-3 right-3 bg-gradient-to-r from-green-500 via-green-600 to-green-700 text-white px-2 py-1 rounded-md text-xs font-semibold shadow-lg border border-green-800">
+              {specifications.efficiency}%
+            </div>
+
+            {/* Status LED Housing */}
+            <div className="absolute bottom-8 right-3 w-4 h-4 bg-gradient-to-br from-gray-800 via-gray-900 to-black rounded-full border-2 border-gray-600 shadow-inner flex items-center justify-center">
+              <div className={`w-2.5 h-2.5 rounded-full shadow-lg ${
+                status === 'generating' ? 'bg-green-400 shadow-green-300 animate-pulse' : 
+                status === 'active' ? 'bg-blue-400 shadow-blue-300' : 
+                status === 'error' ? 'bg-red-400 shadow-red-300 animate-pulse' : 'bg-gray-500'
+              }`} />
+            </div>
+
+            {/* Bypass Diodes Indicators */}
+            <div className="absolute bottom-3 left-3 flex gap-1">
+              {Array.from({ length: 3 }, (_, i) => (
+                <div key={i} className="w-1.5 h-1.5 bg-red-500 rounded-full shadow-sm border border-red-700" />
+              ))}
+            </div>
+
+            {/* Realistic Glass Reflection */}
+            <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent rounded-md pointer-events-none" />
+            <div className="absolute top-2 left-2 w-8 h-8 bg-gradient-to-br from-white/20 to-transparent rounded-full blur-sm" />
+            
           </div>
-
-          {/* Power Generation Light Effect */}
-          {status === 'generating' && (
-            <>
-              <div className="absolute inset-0 bg-gradient-radial from-yellow-200/20 via-transparent to-transparent animate-pulse" />
-              <div className="absolute inset-2 bg-gradient-to-br from-yellow-100/10 to-blue-100/10 animate-pulse" />
-            </>
-          )}
-
-          {/* Brand Label */}
-          <div className="absolute top-2 left-2 bg-gradient-to-r from-blue-600 to-blue-700 text-white px-2 py-1 rounded text-xs font-bold shadow-md">
-            {specifications.power}W
-          </div>
-
-          {/* Efficiency Rating */}
-          <div className="absolute top-2 right-2 bg-gradient-to-r from-green-600 to-green-700 text-white px-1 py-0.5 rounded text-xs font-medium">
-            {specifications.efficiency}%
-          </div>
-
-          {/* Status LED with realistic housing */}
-          <div className="absolute bottom-8 right-2 w-3 h-3 bg-gray-800 rounded-full border border-gray-600 shadow-inner flex items-center justify-center">
-            <div className={`w-2 h-2 rounded-full shadow-lg ${
-              status === 'generating' ? 'bg-green-400 shadow-green-300 animate-pulse' : 
-              status === 'active' ? 'bg-blue-400 shadow-blue-300' : 
-              status === 'error' ? 'bg-red-400 shadow-red-300' : 'bg-gray-500'
-            }`} />
-          </div>
-
-          {/* Panel texture overlay */}
-          <div className="absolute inset-0 opacity-30" style={{
-            backgroundImage: `repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255,255,255,0.05) 2px, rgba(255,255,255,0.05) 4px)`
-          }} />
         </div>
       </div>
 
