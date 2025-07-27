@@ -15,6 +15,7 @@ import { SolarResourceDataComponent } from '@/components/SolarResourceData';
 import { SystemPerformanceAnalyzer } from '@/components/SystemPerformanceAnalyzer';
 import WindResourceAnalyzer from '@/components/WindResourceAnalyzer';
 import ClimateAnalyzer from '@/components/ClimateAnalyzer';
+import AIChatBox from '@/components/AIChatBox';
 import { 
   Play, Square, Sun, Moon, Settings, 
   Maximize2, Minimize2, Save, Bell 
@@ -392,6 +393,9 @@ const Index = () => {
           </div>
         </div>
       )}
+
+      {/* AI Chat Box */}
+      <AIChatBox />
     </div>
   );
 };
