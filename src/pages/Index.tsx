@@ -16,6 +16,7 @@ import { SystemPerformanceAnalyzer } from '@/components/SystemPerformanceAnalyze
 import WindResourceAnalyzer from '@/components/WindResourceAnalyzer';
 import ClimateAnalyzer from '@/components/ClimateAnalyzer';
 import AIChatBox from '@/components/AIChatBox';
+import { EnhancedAnalysisDashboard } from '@/components/EnhancedAnalysisDashboard';
 import { 
   Play, Square, Sun, Moon, Settings, 
   Maximize2, Minimize2, Save, Bell 
@@ -38,6 +39,7 @@ const Index = () => {
   const [showWindAnalysis, setShowWindAnalysis] = useState(false);
   const [showClimateAnalysis, setShowClimateAnalysis] = useState(false);
   const [showPerformanceAnalysis, setShowPerformanceAnalysis] = useState(false);
+  const [showEnhancedDashboard, setShowEnhancedDashboard] = useState(false);
 
   // Simulation data
   const [simulationData, setSimulationData] = useState({
