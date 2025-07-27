@@ -82,12 +82,12 @@ export const FacilityFiltersComponent: React.FC<FacilityFiltersProps> = ({
         </div>
         
         <div className="flex gap-2">
-          <Select value={filters.facilityType} onValueChange={(value) => updateFilters({ facilityType: value })}>
+          <Select value={filters.facilityType || "all"} onValueChange={(value) => updateFilters({ facilityType: value === "all" ? "" : value })}>
             <SelectTrigger className="w-[140px]">
               <SelectValue placeholder="Type" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">All Types</SelectItem>
+              <SelectItem value="all">All Types</SelectItem>
               {facilityTypes.map(type => (
                 <SelectItem key={type} value={type}>
                   {type.charAt(0).toUpperCase() + type.slice(1)}
@@ -96,12 +96,12 @@ export const FacilityFiltersComponent: React.FC<FacilityFiltersProps> = ({
             </SelectContent>
           </Select>
           
-          <Select value={filters.status} onValueChange={(value) => updateFilters({ status: value })}>
+          <Select value={filters.status || "all"} onValueChange={(value) => updateFilters({ status: value === "all" ? "" : value })}>
             <SelectTrigger className="w-[140px]">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">All Status</SelectItem>
+              <SelectItem value="all">All Status</SelectItem>
               {statuses.map(status => (
                 <SelectItem key={status} value={status}>
                   {status.charAt(0).toUpperCase() + status.slice(1)}
@@ -165,14 +165,14 @@ export const FacilityFiltersComponent: React.FC<FacilityFiltersProps> = ({
                 <div className="space-y-2">
                   <Label>Location Data</Label>
                   <Select 
-                    value={filters.hasLocation === null ? "" : filters.hasLocation.toString()} 
-                    onValueChange={(value) => updateFilters({ hasLocation: value === "" ? null : value === "true" })}
+                    value={filters.hasLocation === null ? "any" : filters.hasLocation.toString()} 
+                    onValueChange={(value) => updateFilters({ hasLocation: value === "any" ? null : value === "true" })}
                   >
                     <SelectTrigger>
                       <SelectValue placeholder="Any" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">Any</SelectItem>
+                      <SelectItem value="any">Any</SelectItem>
                       <SelectItem value="true">Has Coordinates</SelectItem>
                       <SelectItem value="false">Missing Coordinates</SelectItem>
                     </SelectContent>
