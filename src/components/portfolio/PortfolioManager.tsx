@@ -6,7 +6,8 @@ import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
-import { Star, Plus, Building, Zap, TrendingUp, AlertTriangle } from 'lucide-react';
+import { Star, Plus, Building, Zap, TrendingUp, AlertTriangle, Map } from 'lucide-react';
+import { PortfolioGeographicMap } from './PortfolioGeographicMap';
 import { supabase } from '@/integrations/supabase/client';
 import { Portfolio, Facility } from '@/types/portfolio';
 import { toast } from 'sonner';
@@ -210,6 +211,13 @@ export const PortfolioManager: React.FC<PortfolioManagerProps> = ({ onSelectFaci
 
         {portfolios.map((portfolio) => (
           <TabsContent key={portfolio.id} value={portfolio.id} className="space-y-4">
+            
+            {/* Portfolio Map */}
+            <PortfolioGeographicMap
+              facilities={facilities}
+              onFacilitySelect={onSelectFacility}
+              selectedFacility={null}
+            />
             {/* Portfolio Overview */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               <Card>
