@@ -8,6 +8,8 @@ import { PortfolioManager } from '@/components/portfolio/PortfolioManager';
 import { VirtualEnergyAnalyzer } from '@/components/analysis/VirtualEnergyAnalyzer';
 import { FinancialRiskAssessor } from '@/components/analysis/FinancialRiskAssessor';
 import { SystemPerformanceAnalyzer } from '@/components/analysis/SystemPerformanceAnalyzer';
+import { RealTimeMonitoringDashboard } from '@/components/monitoring/RealTimeMonitoringDashboard';
+import { MTRSystem } from '@/components/monitoring/MTRSystem';
 import { Facility, Project } from '@/types/portfolio';
 
 interface EnhancedAnalysisDashboardProps {
@@ -157,15 +159,21 @@ export const EnhancedAnalysisDashboard: React.FC<EnhancedAnalysisDashboardProps>
 
       {/* Main Analysis Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="portfolio">Portfolio Manager</TabsTrigger>
+        <TabsList className="grid w-full grid-cols-6">
+          <TabsTrigger value="portfolio">Portfolio</TabsTrigger>
           <TabsTrigger value="energy-analyzer" disabled={!selectedFacility}>
-            Virtual Energy Analyzer
+            Energy Analyzer
           </TabsTrigger>
           <TabsTrigger value="risk-assessor" disabled={!selectedFacility}>
-            Financial Risk Assessor
+            Risk Assessment
           </TabsTrigger>
-          <TabsTrigger value="performance">Performance Tracker</TabsTrigger>
+          <TabsTrigger value="performance">Performance</TabsTrigger>
+          <TabsTrigger value="monitoring" disabled={!selectedFacility}>
+            Real-Time Monitoring
+          </TabsTrigger>
+          <TabsTrigger value="mtr" disabled={!selectedFacility}>
+            MT&R System
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="portfolio" className="space-y-4">
@@ -261,6 +269,68 @@ export const EnhancedAnalysisDashboard: React.FC<EnhancedAnalysisDashboardProps>
                   <h3 className="text-lg font-semibold mb-2">No Facility Selected</h3>
                   <p className="text-muted-foreground mb-4">
                     Please select a facility from the Portfolio Manager to view performance analysis.
+                  </p>
+                  <Button onClick={() => setActiveTab('portfolio')}>
+                    Go to Portfolio Manager
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          )}
+        </TabsContent>
+
+        <TabsContent value="monitoring" className="space-y-4">
+          {selectedFacility ? (
+            <div className="space-y-4">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Real-Time Monitoring: {selectedFacility.name}</CardTitle>
+                  <CardDescription>
+                    Live performance monitoring and alerts for {selectedFacility.facility_type} facility
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+              <RealTimeMonitoringDashboard facility={selectedFacility} />
+            </div>
+          ) : (
+            <Card>
+              <CardContent className="flex items-center justify-center h-64">
+                <div className="text-center">
+                  <TrendingUp className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+                  <h3 className="text-lg font-semibold mb-2">No Facility Selected</h3>
+                  <p className="text-muted-foreground mb-4">
+                    Please select a facility from the Portfolio Manager to access real-time monitoring.
+                  </p>
+                  <Button onClick={() => setActiveTab('portfolio')}>
+                    Go to Portfolio Manager
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          )}
+        </TabsContent>
+
+        <TabsContent value="mtr" className="space-y-4">
+          {selectedFacility ? (
+            <div className="space-y-4">
+              <Card>
+                <CardHeader>
+                  <CardTitle>MT&R System: {selectedFacility.name}</CardTitle>
+                  <CardDescription>
+                    Monitoring, Targeting & Reporting system for {selectedFacility.facility_type} facility
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+              <MTRSystem facility={selectedFacility} />
+            </div>
+          ) : (
+            <Card>
+              <CardContent className="flex items-center justify-center h-64">
+                <div className="text-center">
+                  <Target className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+                  <h3 className="text-lg font-semibold mb-2">No Facility Selected</h3>
+                  <p className="text-muted-foreground mb-4">
+                    Please select a facility from the Portfolio Manager to access the MT&R system.
                   </p>
                   <Button onClick={() => setActiveTab('portfolio')}>
                     Go to Portfolio Manager
