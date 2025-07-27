@@ -1,5 +1,6 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -17,12 +18,18 @@ import WindResourceAnalyzer from '@/components/WindResourceAnalyzer';
 import ClimateAnalyzer from '@/components/ClimateAnalyzer';
 import AIChatBox from '@/components/AIChatBox';
 import { EnhancedAnalysisDashboard } from '@/components/EnhancedAnalysisDashboard';
+import { supabase } from '@/integrations/supabase/client';
+import type { User as SupabaseUser, Session } from '@supabase/supabase-js';
 import { 
   Play, Square, Sun, Moon, Settings, 
-  Maximize2, Minimize2, Save, Bell 
+  Maximize2, Minimize2, Save, Bell, LogOut, User
 } from 'lucide-react';
 
 const Index = () => {
+  const navigate = useNavigate();
+  const [user, setUser] = useState<SupabaseUser | null>(null);
+  const [session, setSession] = useState<Session | null>(null);
+  
   const [activeTab, setActiveTab] = useState('home');
   const [selectedTool, setSelectedTool] = useState('');
   const [selectedComponent, setSelectedComponent] = useState('');
@@ -40,6 +47,49 @@ const Index = () => {
   const [showClimateAnalysis, setShowClimateAnalysis] = useState(false);
   const [showPerformanceAnalysis, setShowPerformanceAnalysis] = useState(false);
   const [showEnhancedDashboard, setShowEnhancedDashboard] = useState(false);
+
+  // Authentication
+  useEffect(() => {
+    // Set up auth state listener
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (event, session) => {
+        setSession(session);
+        setUser(session?.user ?? null);
+        
+        if (!session) {
+          navigate("/auth");
+        }
+      }
+    );
+
+    // Check for existing session
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session);
+      setUser(session?.user ?? null);
+      
+      if (!session) {
+        navigate("/auth");
+      }
+    });
+
+    return () => subscription.unsubscribe();
+  }, [navigate]);
+
+  const handleSignOut = async () => {
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      toast({
+        title: "Error signing out",
+        description: error.message,
+        variant: "destructive"
+      });
+    } else {
+      toast({
+        title: "Signed out successfully",
+        description: "You've been signed out of your account."
+      });
+    }
+  };
 
   // Simulation data
   const [simulationData, setSimulationData] = useState({
@@ -200,6 +250,11 @@ const Index = () => {
     }
   };
 
+  // Show loading or redirect if not authenticated
+  if (!session) {
+    return null; // Will redirect to /auth
+  }
+
   return (
     <div className="h-screen flex flex-col bg-gradient-to-br from-slate-50 to-slate-100">
       {/* Top Header */}
@@ -219,6 +274,18 @@ const Index = () => {
             Project: Home Solar System
           </Badge>
           <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 text-sm text-white/80">
+              <User className="h-4 w-4" />
+              {user?.email}
+            </div>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="text-white hover:bg-white/20"
+              onClick={handleSignOut}
+            >
+              <LogOut className="h-4 w-4" />
+            </Button>
             <Button
               variant="ghost"
               size="sm"
