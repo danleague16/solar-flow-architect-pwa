@@ -20,6 +20,7 @@ import AIChatBox from '@/components/AIChatBox';
 import { EnhancedAnalysisDashboard } from '@/components/EnhancedAnalysisDashboard';
 import { supabase } from '@/integrations/supabase/client';
 import type { User as SupabaseUser, Session } from '@supabase/supabase-js';
+import abtechLogo from "@/assets/abtech-logo.png";
 import { 
   Play, Square, Sun, Moon, Settings, 
   Maximize2, Minimize2, Save, Bell, LogOut, User
@@ -262,7 +263,7 @@ const Index = () => {
         <div className="flex items-center gap-4">
           <div className="p-2 bg-white/20 rounded-lg">
             <img 
-              src="/src/assets/abtech-logo.png" 
+              src={abtechLogo} 
               alt="A.B. TECH MULTISYSTEM LTD" 
               className="h-8 w-8" 
             />
