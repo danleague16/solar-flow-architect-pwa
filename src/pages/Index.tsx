@@ -46,7 +46,7 @@ const Index = () => {
   const [showWindAnalysis, setShowWindAnalysis] = useState(false);
   const [showClimateAnalysis, setShowClimateAnalysis] = useState(false);
   const [showPerformanceAnalysis, setShowPerformanceAnalysis] = useState(false);
-  const [showEnhancedDashboard, setShowEnhancedDashboard] = useState(false);
+  const [showEnhancedDashboard, setShowEnhancedDashboard] = useState(true);
 
   // Authentication
   useEffect(() => {
