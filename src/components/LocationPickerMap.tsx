@@ -19,8 +19,8 @@ const LocationPickerMap: React.FC<LocationPickerMapProps> = ({
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
   const marker = useRef<mapboxgl.Marker | null>(null);
-  const [mapboxToken, setMapboxToken] = useState('');
-  const [isTokenValid, setIsTokenValid] = useState(false);
+  const [mapboxToken, setMapboxToken] = useState('pk.eyJ1IjoiZGFubGVhZ3VlMTYiLCJhIjoiY21iamF0ZGc1MGF0bjJtcXdrMmRkeHgyeiJ9.tfpNrXZyuj83PwTeNaqgOw');
+  const [isTokenValid, setIsTokenValid] = useState(true);
 
   // Initialize map when token is provided
   useEffect(() => {

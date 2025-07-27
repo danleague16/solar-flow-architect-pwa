@@ -23,22 +23,13 @@ export const PortfolioGeographicMap: React.FC<PortfolioGeographicMapProps> = ({
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
   const markers = useRef<mapboxgl.Marker[]>([]);
-  const [mapboxToken, setMapboxToken] = useState<string>('');
-  const [isTokenValid, setIsTokenValid] = useState(false);
+  const [mapboxToken, setMapboxToken] = useState<string>('pk.eyJ1IjoiZGFubGVhZ3VlMTYiLCJhIjoiY21iamF0ZGc1MGF0bjJtcXdrMmRkeHgyeiJ9.tfpNrXZyuj83PwTeNaqgOw');
+  const [isTokenValid, setIsTokenValid] = useState(true);
 
   // Filter facilities that have location data
   const facilitiesWithLocation = facilities.filter(
     facility => facility.location_lat && facility.location_lon
   );
-
-  useEffect(() => {
-    // Check if we have a Mapbox token (would come from Supabase secrets in production)
-    const token = 'pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4NXVycTA2emYycXBndHRqcmZ3N3gifQ.rJcFIG214AriISLbB6B5aw'; // Demo token
-    if (token && token.startsWith('pk.')) {
-      setMapboxToken(token);
-      setIsTokenValid(true);
-    }
-  }, []);
 
   useEffect(() => {
     if (!mapContainer.current || !isTokenValid || !mapboxToken) return;
@@ -50,7 +41,7 @@ export const PortfolioGeographicMap: React.FC<PortfolioGeographicMapProps> = ({
       container: mapContainer.current,
       style: 'mapbox://styles/mapbox/light-v11',
       zoom: 2,
-      center: [-95, 40], // Center of US
+      center: [8.6753, 9.0765], // Center on Nigeria
       pitch: 0,
     });
 
