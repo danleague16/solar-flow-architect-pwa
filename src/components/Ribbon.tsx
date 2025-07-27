@@ -193,6 +193,18 @@ const Ribbon: React.FC<RibbonProps> = ({ activeTab, onTabChange, onToolSelect })
                 </Button>
               </div>
             </div>
+            
+            <Separator orientation="vertical" className="h-12" />
+            
+            <div className="flex flex-col items-center gap-1">
+              <div className="text-xs text-muted-foreground mb-1">Portfolio</div>
+              <div className="flex gap-1">
+                <Button variant="ghost" size="sm" className="ribbon-group" onClick={() => onToolSelect('enhanced-dashboard')}>
+                  <BarChart3 className="h-4 w-4" />
+                  <span className="text-xs">Manage</span>
+                </Button>
+              </div>
+            </div>
           </div>
         );
       

@@ -172,6 +172,14 @@ const Index = () => {
           });
         }
         break;
+      case 'enhanced-dashboard':
+        setShowEnhancedDashboard(true);
+        setShowLocationPicker(false);
+        setShowSolarResource(false);
+        setShowWindAnalysis(false);
+        setShowClimateAnalysis(false);
+        setShowPerformanceAnalysis(false);
+        break;
       default:
         break;
     }
@@ -392,6 +400,25 @@ const Index = () => {
             >
               Close
             </Button>
+          </div>
+        </div>
+      )}
+
+      {/* Enhanced Analysis Dashboard */}
+      {showEnhancedDashboard && (
+        <div className="fixed inset-0 bg-background z-50 overflow-y-auto">
+          <div className="min-h-screen p-4">
+            <div className="max-w-7xl mx-auto">
+              <div className="mb-4">
+                <Button 
+                  variant="outline" 
+                  onClick={() => setShowEnhancedDashboard(false)}
+                >
+                  ← Back to Designer
+                </Button>
+              </div>
+              <EnhancedAnalysisDashboard location={selectedLocation} />
+            </div>
           </div>
         </div>
       )}
