@@ -9,6 +9,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Zap, ArrowLeft } from "lucide-react";
+import abtechLogo from "@/assets/abtech-logo.png";
 
 export default function Auth() {
   const [email, setEmail] = useState("");
@@ -94,12 +95,19 @@ export default function Auth() {
             <ArrowLeft className="h-4 w-4" />
             Back to App
           </Link>
-          <div className="flex items-center justify-center gap-2">
-            <Zap className="h-8 w-8 text-primary" />
-            <h1 className="text-2xl font-bold">Solar Designer</h1>
+          <div className="flex items-center justify-center gap-3">
+            <img 
+              src={abtechLogo} 
+              alt="A.B. TECH MULTISYSTEM LTD" 
+              className="h-10 w-10" 
+            />
+            <div className="text-center">
+              <h1 className="text-2xl font-bold text-primary">Solar Flow Architect</h1>
+              <p className="text-sm font-medium text-accent">by A.B. TECH MULTISYSTEM LTD</p>
+            </div>
           </div>
           <p className="text-muted-foreground">
-            Professional solar system design and analysis
+            Professional solar system design and analysis platform
           </p>
         </div>
 
