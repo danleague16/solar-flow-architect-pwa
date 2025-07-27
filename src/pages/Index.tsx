@@ -258,14 +258,18 @@ const Index = () => {
   return (
     <div className="h-screen flex flex-col bg-gradient-to-br from-slate-50 to-slate-100">
       {/* Top Header */}
-      <div className="h-16 bg-gradient-to-r from-primary to-orange-500 text-white flex items-center justify-between px-6 shadow-lg">
+      <div className="h-16 bg-gradient-to-r from-primary via-accent to-primary text-primary-foreground flex items-center justify-between px-6 shadow-lg">
         <div className="flex items-center gap-4">
           <div className="p-2 bg-white/20 rounded-lg">
-            <Sun className="h-6 w-6" />
+            <img 
+              src="/src/assets/abtech-logo.png" 
+              alt="A.B. TECH MULTISYSTEM LTD" 
+              className="h-8 w-8" 
+            />
           </div>
           <div>
-            <h1 className="text-xl font-bold">Solar Flow Architect</h1>
-            <p className="text-sm opacity-90">AB Tech Multisystem LTD - Professional Solar Solutions</p>
+            <h1 className="text-xl font-bold">A.B. TECH MULTISYSTEM LTD</h1>
+            <p className="text-sm opacity-90">Solar Flow Architect - Professional Solar System Design Platform</p>
           </div>
         </div>
         
