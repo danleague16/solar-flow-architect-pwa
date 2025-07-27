@@ -5,6 +5,7 @@ import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AlertTriangle, TrendingDown, TrendingUp, Calculator, Target, BarChart3 } from 'lucide-react';
+import { formatNaira } from '@/lib/currency';
 import { Project } from '@/types/portfolio';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, BarChart, Bar } from 'recharts';
 
@@ -393,22 +394,22 @@ export const FinancialRiskAssessor: React.FC<FinancialRiskAssessorProps> = ({ pr
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
-                  <div className="flex justify-between">
-                    <span>Mean:</span>
-                    <span className="font-medium">${assessment.monteCarloResults.npv.mean.toLocaleString()}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>10th Percentile:</span>
-                    <span className="font-medium text-red-600">${assessment.monteCarloResults.npv.percentile10.toLocaleString()}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>50th Percentile:</span>
-                    <span className="font-medium">${assessment.monteCarloResults.npv.percentile50.toLocaleString()}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>90th Percentile:</span>
-                    <span className="font-medium text-green-600">${assessment.monteCarloResults.npv.percentile90.toLocaleString()}</span>
-                  </div>
+                   <div className="flex justify-between">
+                     <span>Mean:</span>
+                     <span className="font-medium">{formatNaira(assessment.monteCarloResults.npv.mean)}</span>
+                   </div>
+                   <div className="flex justify-between">
+                     <span>10th Percentile:</span>
+                     <span className="font-medium text-red-600">{formatNaira(assessment.monteCarloResults.npv.percentile10)}</span>
+                   </div>
+                   <div className="flex justify-between">
+                     <span>50th Percentile:</span>
+                     <span className="font-medium">{formatNaira(assessment.monteCarloResults.npv.percentile50)}</span>
+                   </div>
+                   <div className="flex justify-between">
+                     <span>90th Percentile:</span>
+                     <span className="font-medium text-green-600">{formatNaira(assessment.monteCarloResults.npv.percentile90)}</span>
+                   </div>
                 </div>
               </CardContent>
             </Card>
@@ -481,7 +482,7 @@ export const FinancialRiskAssessor: React.FC<FinancialRiskAssessorProps> = ({ pr
                 <BarChart data={scenarioData}>
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="scenario" />
-                  <YAxis yAxisId="left" label={{ value: 'NPV ($000)', angle: -90, position: 'insideLeft' }} />
+                  <YAxis yAxisId="left" label={{ value: 'NPV (₦M)', angle: -90, position: 'insideLeft' }} />
                   <YAxis yAxisId="right" orientation="right" label={{ value: 'IRR (%)', angle: 90, position: 'insideRight' }} />
                   <Tooltip />
                   <Legend />
@@ -501,7 +502,7 @@ export const FinancialRiskAssessor: React.FC<FinancialRiskAssessorProps> = ({ pr
                     <div className="grid grid-cols-2 gap-4 text-sm">
                       <div>
                         <span className="text-muted-foreground">NPV:</span>
-                        <p className="font-medium">${scenario.npv.toLocaleString()}</p>
+                        <p className="font-medium">{formatNaira(scenario.npv)}</p>
                       </div>
                       <div>
                         <span className="text-muted-foreground">IRR:</span>
@@ -528,7 +529,7 @@ export const FinancialRiskAssessor: React.FC<FinancialRiskAssessorProps> = ({ pr
                     <div className="flex items-center justify-between mb-2">
                       <h4 className="font-semibold">{strategy.risk}</h4>
                       <span className="text-sm text-muted-foreground">
-                        Cost: ${strategy.cost.toLocaleString()}
+                        Cost: {formatNaira(strategy.cost * 1600)}
                       </span>
                     </div>
                     <p className="text-sm mb-2">{strategy.strategy}</p>

@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { Star, Zap, DollarSign, Leaf, TrendingUp, AlertCircle, CheckCircle, Target } from 'lucide-react';
+import { formatNaira, NIGERIA_ELECTRICITY_RATES } from '@/lib/currency';
 import { supabase } from '@/integrations/supabase/client';
 import { Facility, AnalysisDashboardData } from '@/types/portfolio';
 import { toast } from 'sonner';
@@ -164,8 +165,8 @@ export const VirtualEnergyAnalyzer: React.FC<VirtualEnergyAnalyzerProps> = ({ fa
         type: 'Solar PV Installation',
         priority: 'high' as const,
         description: 'Excellent solar resource available. Install rooftop or ground-mount solar PV system.',
-        potentialSavings: 25000,
-        implementationCost: 80000,
+        potentialSavings: 40000000, // ₦40M annually
+        implementationCost: 128000000, // ₦128M
         paybackYears: 3.2,
       });
     }
@@ -175,8 +176,8 @@ export const VirtualEnergyAnalyzer: React.FC<VirtualEnergyAnalyzerProps> = ({ fa
         type: 'Small Wind Turbine',
         priority: 'medium' as const,
         description: 'Good wind resource. Consider small wind turbine installation.',
-        potentialSavings: 8000,
-        implementationCost: 35000,
+        potentialSavings: 12800000, // ₦12.8M annually
+        implementationCost: 56000000, // ₦56M
         paybackYears: 4.4,
       });
     }
@@ -186,8 +187,8 @@ export const VirtualEnergyAnalyzer: React.FC<VirtualEnergyAnalyzerProps> = ({ fa
         type: 'Energy Efficiency Upgrade',
         priority: 'high' as const,
         description: 'Implement LED lighting, HVAC optimization, and building envelope improvements.',
-        potentialSavings: 12000,
-        implementationCost: 25000,
+        potentialSavings: 19200000, // ₦19.2M annually
+        implementationCost: 40000000, // ₦40M
         paybackYears: 2.1,
       });
     }
@@ -196,8 +197,8 @@ export const VirtualEnergyAnalyzer: React.FC<VirtualEnergyAnalyzerProps> = ({ fa
       type: 'Energy Storage System',
       priority: 'medium' as const,
       description: 'Add battery storage to optimize energy usage and provide backup power.',
-      potentialSavings: 15000,
-      implementationCost: 45000,
+      potentialSavings: 24000000, // ₦24M annually
+      implementationCost: 72000000, // ₦72M
       paybackYears: 3.0,
     });
 
@@ -211,14 +212,17 @@ export const VirtualEnergyAnalyzer: React.FC<VirtualEnergyAnalyzerProps> = ({ fa
 
   const calculateFinancialProjections = () => {
     const annualConsumption = facility.annual_consumption_kwh || 100000;
-    const currentAnnualCost = annualConsumption * 0.12; // $0.12/kWh
+    const electricityRate = facility.facility_type === 'commercial' 
+      ? NIGERIA_ELECTRICITY_RATES.COMMERCIAL 
+      : NIGERIA_ELECTRICITY_RATES.RESIDENTIAL;
+    const currentAnnualCost = annualConsumption * electricityRate;
     
     return {
       currentAnnualCost,
       projectedAnnualSavings: currentAnnualCost * 0.6, // 60% savings potential
-      totalInvestment: 120000,
+      totalInvestment: (facility.capacity_kw || 150) * 800000, // ₦800,000 per kW
       roi: 15.5,
-      npv: 85000,
+      npv: currentAnnualCost * 0.6 * 5, // 5 years of savings
     };
   };
 
@@ -363,19 +367,19 @@ export const VirtualEnergyAnalyzer: React.FC<VirtualEnergyAnalyzerProps> = ({ fa
             <div>
               <p className="text-sm text-muted-foreground">Current Annual Cost</p>
               <p className="text-2xl font-bold text-red-600">
-                ${analysis.financialProjections.currentAnnualCost.toLocaleString()}
+                {formatNaira(analysis.financialProjections.currentAnnualCost, { compact: true })}
               </p>
             </div>
             <div>
               <p className="text-sm text-muted-foreground">Projected Annual Savings</p>
               <p className="text-2xl font-bold text-green-600">
-                ${analysis.financialProjections.projectedAnnualSavings.toLocaleString()}
+                {formatNaira(analysis.financialProjections.projectedAnnualSavings, { compact: true })}
               </p>
             </div>
             <div>
               <p className="text-sm text-muted-foreground">Total Investment</p>
               <p className="text-xl font-bold">
-                ${analysis.financialProjections.totalInvestment.toLocaleString()}
+                {formatNaira(analysis.financialProjections.totalInvestment, { compact: true })}
               </p>
             </div>
             <div>
@@ -411,11 +415,11 @@ export const VirtualEnergyAnalyzer: React.FC<VirtualEnergyAnalyzerProps> = ({ fa
                 <div className="grid grid-cols-3 gap-4 text-sm">
                   <div>
                     <span className="text-muted-foreground">Annual Savings:</span>
-                    <p className="font-medium text-green-600">${rec.potentialSavings.toLocaleString()}</p>
+                    <p className="font-medium text-green-600">{formatNaira(rec.potentialSavings, { compact: true })}</p>
                   </div>
                   <div>
                     <span className="text-muted-foreground">Investment:</span>
-                    <p className="font-medium">${rec.implementationCost.toLocaleString()}</p>
+                    <p className="font-medium">{formatNaira(rec.implementationCost, { compact: true })}</p>
                   </div>
                   <div>
                     <span className="text-muted-foreground">Payback:</span>

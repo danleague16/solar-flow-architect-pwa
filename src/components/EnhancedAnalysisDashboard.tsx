@@ -21,29 +21,29 @@ export const EnhancedAnalysisDashboard: React.FC<EnhancedAnalysisDashboardProps>
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [activeTab, setActiveTab] = useState('portfolio');
 
-  // Mock project data for demonstration
-  const mockProject: Project = {
-    id: 'mock-project-1',
-    facility_id: selectedFacility?.id || 'mock-facility',
-    user_id: 'mock-user',
-    name: 'Solar PV Installation',
+  // Create project data from selected facility when available
+  const createProjectFromFacility = (facility: Facility): Project => ({
+    id: `project-${facility.id}`,
+    facility_id: facility.id,
+    user_id: facility.user_id,
+    name: `${facility.name} Project`,
     project_type: 'solar_pv',
     status: 'feasibility',
-    system_capacity_kw: 250,
-    annual_generation_kwh: 350000,
+    system_capacity_kw: facility.capacity_kw || 0,
+    annual_generation_kwh: facility.annual_consumption_kwh || 0,
     capacity_factor: 18.5,
-    capital_cost: 125000,
-    annual_savings: 42000,
-    npv: 85000,
-    irr: 14.2,
-    payback_years: 3.8,
-    lcoe: 0.068,
+    capital_cost: (facility.capacity_kw || 0) * 800000, // ₦800,000 per kW in Nigeria
+    annual_savings: (facility.annual_consumption_kwh || 0) * 75, // ₦75 per kWh saved
+    npv: 0,
+    irr: 0,
+    payback_years: 0,
+    lcoe: 0,
     financial_risk_score: 2,
     technical_risk_score: 2,
-    annual_co2_reduction_tons: 175,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
-  };
+    annual_co2_reduction_tons: 0,
+    created_at: facility.created_at,
+    updated_at: facility.updated_at,
+  });
 
   const handleFacilitySelect = (facility: Facility) => {
     setSelectedFacility(facility);
@@ -138,7 +138,7 @@ export const EnhancedAnalysisDashboard: React.FC<EnhancedAnalysisDashboardProps>
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">$2.4M</div>
+            <div className="text-2xl font-bold">₦3.8B</div>
             <p className="text-xs text-muted-foreground">Annual projected</p>
           </CardContent>
         </Card>
@@ -228,7 +228,7 @@ export const EnhancedAnalysisDashboard: React.FC<EnhancedAnalysisDashboardProps>
                   </CardDescription>
                 </CardHeader>
               </Card>
-              <FinancialRiskAssessor project={mockProject} />
+              <FinancialRiskAssessor project={createProjectFromFacility(selectedFacility)} />
             </div>
           ) : (
             <Card>
