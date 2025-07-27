@@ -10,6 +10,7 @@ import { FinancialRiskAssessor } from '@/components/analysis/FinancialRiskAssess
 import { SystemPerformanceAnalyzer } from '@/components/analysis/SystemPerformanceAnalyzer';
 import { RealTimeMonitoringDashboard } from '@/components/monitoring/RealTimeMonitoringDashboard';
 import { MTRSystem } from '@/components/monitoring/MTRSystem';
+import LocationPickerMap from '@/components/LocationPickerMap';
 import { Facility, Project } from '@/types/portfolio';
 
 interface EnhancedAnalysisDashboardProps {
@@ -20,6 +21,7 @@ export const EnhancedAnalysisDashboard: React.FC<EnhancedAnalysisDashboardProps>
   const [selectedFacility, setSelectedFacility] = useState<Facility | null>(null);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [activeTab, setActiveTab] = useState('portfolio');
+  const [quickAnalysisLocation, setQuickAnalysisLocation] = useState<{ lat: number; lon: number } | null>(location || null);
 
   // Create project data from selected facility when available
   const createProjectFromFacility = (facility: Facility): Project => ({
@@ -65,39 +67,39 @@ export const EnhancedAnalysisDashboard: React.FC<EnhancedAnalysisDashboardProps>
               Quick Analysis
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-2xl">
+          <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>Quick Energy Analysis</DialogTitle>
               <DialogDescription>
                 Get instant insights for your facility location
               </DialogDescription>
             </DialogHeader>
-            {location && (
-              <div className="space-y-4">
-                <p className="text-sm">
-                  Analysis will be performed for coordinates: {location.lat.toFixed(4)}, {location.lon.toFixed(4)}
-                </p>
-                <VirtualEnergyAnalyzer 
-                  facility={{
-                    id: 'quick-analysis',
-                    user_id: 'current-user',
-                    name: 'Quick Analysis Location',
-                    facility_type: 'solar',
-                    location_lat: location.lat,
-                    location_lon: location.lon,
-                    status: 'planning',
-                    created_at: new Date().toISOString(),
-                    updated_at: new Date().toISOString(),
-                  }}
-                  location={location}
-                />
-              </div>
-            )}
-            {!location && (
-              <p className="text-center text-muted-foreground py-8">
-                Please select a location on the map to perform quick analysis
-              </p>
-            )}
+            
+            <div className="space-y-6">
+              <LocationPickerMap 
+                onLocationSelect={setQuickAnalysisLocation}
+                selectedLocation={quickAnalysisLocation}
+              />
+              
+              {quickAnalysisLocation && (
+                <div className="space-y-4">
+                  <VirtualEnergyAnalyzer 
+                    facility={{
+                      id: 'quick-analysis',
+                      user_id: 'current-user',
+                      name: 'Quick Analysis Location',
+                      facility_type: 'solar',
+                      location_lat: quickAnalysisLocation.lat,
+                      location_lon: quickAnalysisLocation.lon,
+                      status: 'planning',
+                      created_at: new Date().toISOString(),
+                      updated_at: new Date().toISOString(),
+                    }}
+                    location={quickAnalysisLocation}
+                  />
+                </div>
+              )}
+            </div>
           </DialogContent>
         </Dialog>
       </div>
