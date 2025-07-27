@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
 import { Star, Plus, Building, Zap, TrendingUp, AlertTriangle, Map } from 'lucide-react';
 import { PortfolioGeographicMap } from './PortfolioGeographicMap';
+import { FacilityManager } from './FacilityManager';
 import { supabase } from '@/integrations/supabase/client';
 import { Portfolio, Facility } from '@/types/portfolio';
 import { toast } from 'sonner';
@@ -201,7 +202,7 @@ export const PortfolioManager: React.FC<PortfolioManagerProps> = ({ onSelectFaci
         const portfolio = portfolios.find(p => p.id === value);
         if (portfolio) setSelectedPortfolio(portfolio);
       }}>
-        <TabsList>
+        <TabsList className="grid w-full grid-cols-3">
           {portfolios.map((portfolio) => (
             <TabsTrigger key={portfolio.id} value={portfolio.id}>
               {portfolio.name}
@@ -210,121 +211,31 @@ export const PortfolioManager: React.FC<PortfolioManagerProps> = ({ onSelectFaci
         </TabsList>
 
         {portfolios.map((portfolio) => (
-          <TabsContent key={portfolio.id} value={portfolio.id} className="space-y-4">
+          <TabsContent key={portfolio.id} value={portfolio.id} className="space-y-6">
             
-            {/* Portfolio Map */}
-            <PortfolioGeographicMap
-              facilities={facilities}
-              onFacilitySelect={onSelectFacility}
-              selectedFacility={null}
-            />
-            {/* Portfolio Overview */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <Card>
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-sm font-medium flex items-center">
-                    <Building className="h-4 w-4 mr-2" />
-                    Total Facilities
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold">{facilities.length}</div>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-sm font-medium flex items-center">
-                    <Zap className="h-4 w-4 mr-2" />
-                    Total Capacity
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold">
-                    {facilities.reduce((sum, f) => sum + (f.capacity_kw || 0), 0).toFixed(1)}
-                    <span className="text-sm font-normal text-muted-foreground ml-1">kW</span>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-sm font-medium flex items-center">
-                    <TrendingUp className="h-4 w-4 mr-2" />
-                    Avg Performance
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex items-center">
-                    {getStarRating(Math.round(facilities.reduce((sum, f) => sum + (f.benchmark_score || 0), 0) / facilities.length))}
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-sm font-medium flex items-center">
-                    <AlertTriangle className="h-4 w-4 mr-2" />
-                    Active Projects
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold">
-                    {facilities.filter(f => f.status !== 'operational').length}
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-
-            {/* Facilities Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {facilities.map((facility) => (
-                <Card key={facility.id} className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => onSelectFacility(facility)}>
-                  <CardHeader className="pb-2">
-                    <div className="flex items-center justify-between">
-                      <CardTitle className="text-lg">{facility.name}</CardTitle>
-                      <Badge className={getStatusColor(facility.status)}>
-                        {facility.status}
-                      </Badge>
-                    </div>
-                    <CardDescription>{facility.facility_type}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-2">
-                      {facility.capacity_kw && (
-                        <div className="flex justify-between text-sm">
-                          <span>Capacity:</span>
-                          <span className="font-medium">{facility.capacity_kw} kW</span>
-                        </div>
-                      )}
-                      {facility.benchmark_score && (
-                        <div className="flex justify-between text-sm">
-                          <span>Performance:</span>
-                          <div className="flex items-center">
-                            {getStarRating(facility.benchmark_score)}
-                          </div>
-                        </div>
-                      )}
-                      {facility.address && (
-                        <div className="text-xs text-muted-foreground truncate">
-                          {facility.address}
-                        </div>
-                      )}
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-
-              {/* Add New Facility Card */}
-              <Card className="border-dashed cursor-pointer hover:border-primary transition-colors">
-                <CardContent className="flex items-center justify-center h-full min-h-[200px]">
-                  <div className="text-center">
-                    <Plus className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
-                    <p className="text-sm text-muted-foreground">Add New Facility</p>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
+            {/* Enhanced Facility Management */}
+            <Tabs defaultValue="manage" className="w-full">
+              <TabsList className="grid w-full grid-cols-2">
+                <TabsTrigger value="manage">Manage Facilities</TabsTrigger>
+                <TabsTrigger value="map">Geographic View</TabsTrigger>
+              </TabsList>
+              
+              <TabsContent value="manage" className="space-y-4">
+                <FacilityManager
+                  portfolioId={portfolio.id}
+                  portfolioName={portfolio.name}
+                  onSelectFacility={onSelectFacility}
+                />
+              </TabsContent>
+              
+              <TabsContent value="map" className="space-y-4">
+                <PortfolioGeographicMap
+                  facilities={facilities}
+                  onFacilitySelect={onSelectFacility}
+                  selectedFacility={null}
+                />
+              </TabsContent>
+            </Tabs>
           </TabsContent>
         ))}
       </Tabs>
