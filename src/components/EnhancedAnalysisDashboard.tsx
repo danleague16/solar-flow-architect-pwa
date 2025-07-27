@@ -7,6 +7,7 @@ import { Building, Target, AlertTriangle, TrendingUp, Plus } from 'lucide-react'
 import { PortfolioManager } from '@/components/portfolio/PortfolioManager';
 import { VirtualEnergyAnalyzer } from '@/components/analysis/VirtualEnergyAnalyzer';
 import { FinancialRiskAssessor } from '@/components/analysis/FinancialRiskAssessor';
+import { SystemPerformanceAnalyzer } from '@/components/analysis/SystemPerformanceAnalyzer';
 import { Facility, Project } from '@/types/portfolio';
 
 interface EnhancedAnalysisDashboardProps {
@@ -240,24 +241,34 @@ export const EnhancedAnalysisDashboard: React.FC<EnhancedAnalysisDashboardProps>
         </TabsContent>
 
         <TabsContent value="performance" className="space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle>Performance Tracker</CardTitle>
-              <CardDescription>Real-time monitoring and measurement & verification</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="text-center py-12">
-                <TrendingUp className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-                <h3 className="text-lg font-semibold mb-2">Performance Tracking</h3>
-                <p className="text-muted-foreground mb-4">
-                  Real-time performance monitoring will be available in Phase 3 of the implementation.
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  This will include actual vs predicted performance, M&V capabilities, and optimization recommendations.
-                </p>
-              </div>
-            </CardContent>
-          </Card>
+          {selectedFacility ? (
+            <div className="space-y-4">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Performance Analysis: {selectedFacility.name}</CardTitle>
+                  <CardDescription>
+                    Real-time monitoring and measurement & verification for {selectedFacility.facility_type} facility
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+              <SystemPerformanceAnalyzer facility={selectedFacility} />
+            </div>
+          ) : (
+            <Card>
+              <CardContent className="flex items-center justify-center h-64">
+                <div className="text-center">
+                  <TrendingUp className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+                  <h3 className="text-lg font-semibold mb-2">No Facility Selected</h3>
+                  <p className="text-muted-foreground mb-4">
+                    Please select a facility from the Portfolio Manager to view performance analysis.
+                  </p>
+                  <Button onClick={() => setActiveTab('portfolio')}>
+                    Go to Portfolio Manager
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          )}
         </TabsContent>
       </Tabs>
     </div>
