@@ -7,7 +7,7 @@ export type Json =
   | Json[]
 
 export type Database = {
-  // Allows to automatically instanciate createClient with right options
+  // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
     PostgrestVersion: "12.2.12 (cd3cf9e)"
@@ -62,6 +62,150 @@ export type Database = {
           percentile_90?: number | null
           region?: string | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      cost_analysis: {
+        Row: {
+          annual_om_cost: number | null
+          created_at: string
+          discount_rate: number | null
+          electricity_rate: number | null
+          equipment_cost: number | null
+          escalation_rate: number | null
+          fuel_cost_per_unit: number | null
+          id: string
+          incentives_amount: number | null
+          installation_cost: number | null
+          project_id: string
+          project_life_years: number | null
+          replacement_cost: number | null
+          soft_costs: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          annual_om_cost?: number | null
+          created_at?: string
+          discount_rate?: number | null
+          electricity_rate?: number | null
+          equipment_cost?: number | null
+          escalation_rate?: number | null
+          fuel_cost_per_unit?: number | null
+          id?: string
+          incentives_amount?: number | null
+          installation_cost?: number | null
+          project_id: string
+          project_life_years?: number | null
+          replacement_cost?: number | null
+          soft_costs?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          annual_om_cost?: number | null
+          created_at?: string
+          discount_rate?: number | null
+          electricity_rate?: number | null
+          equipment_cost?: number | null
+          escalation_rate?: number | null
+          fuel_cost_per_unit?: number | null
+          id?: string
+          incentives_amount?: number | null
+          installation_cost?: number | null
+          project_id?: string
+          project_life_years?: number | null
+          replacement_cost?: number | null
+          soft_costs?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      emissions_analysis: {
+        Row: {
+          annual_emission_reduction_co2_tons: number | null
+          baseline_emissions_co2_tons: number | null
+          carbon_credit_price_per_ton: number | null
+          created_at: string
+          emission_factor_kg_co2_per_kwh: number | null
+          ghg_protocol_compliant: boolean | null
+          id: string
+          lifetime_emission_reduction_co2_tons: number | null
+          project_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          annual_emission_reduction_co2_tons?: number | null
+          baseline_emissions_co2_tons?: number | null
+          carbon_credit_price_per_ton?: number | null
+          created_at?: string
+          emission_factor_kg_co2_per_kwh?: number | null
+          ghg_protocol_compliant?: boolean | null
+          id?: string
+          lifetime_emission_reduction_co2_tons?: number | null
+          project_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          annual_emission_reduction_co2_tons?: number | null
+          baseline_emissions_co2_tons?: number | null
+          carbon_credit_price_per_ton?: number | null
+          created_at?: string
+          emission_factor_kg_co2_per_kwh?: number | null
+          ghg_protocol_compliant?: boolean | null
+          id?: string
+          lifetime_emission_reduction_co2_tons?: number | null
+          project_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      energy_model: {
+        Row: {
+          baseline_consumption_kwh: number | null
+          capacity_factor: number | null
+          created_at: string
+          id: string
+          month: number
+          net_consumption_kwh: number | null
+          peak_demand_kw: number | null
+          project_id: string
+          renewable_generation_kwh: number | null
+          system_efficiency: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          baseline_consumption_kwh?: number | null
+          capacity_factor?: number | null
+          created_at?: string
+          id?: string
+          month: number
+          net_consumption_kwh?: number | null
+          peak_demand_kw?: number | null
+          project_id: string
+          renewable_generation_kwh?: number | null
+          system_efficiency?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          baseline_consumption_kwh?: number | null
+          capacity_factor?: number | null
+          created_at?: string
+          id?: string
+          month?: number
+          net_consumption_kwh?: number | null
+          peak_demand_kw?: number | null
+          project_id?: string
+          renewable_generation_kwh?: number | null
+          system_efficiency?: number | null
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -123,6 +267,105 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      facility_specifications: {
+        Row: {
+          building_vintage: string | null
+          cooling_system_type: string | null
+          created_at: string
+          facility_id: string
+          floor_area_m2: number | null
+          heating_system_type: string | null
+          id: string
+          insulation_level: string | null
+          lighting_type: string | null
+          occupancy_count: number | null
+          operating_days_per_week: number | null
+          operating_hours_per_day: number | null
+          updated_at: string
+          user_id: string
+          window_type: string | null
+        }
+        Insert: {
+          building_vintage?: string | null
+          cooling_system_type?: string | null
+          created_at?: string
+          facility_id: string
+          floor_area_m2?: number | null
+          heating_system_type?: string | null
+          id?: string
+          insulation_level?: string | null
+          lighting_type?: string | null
+          occupancy_count?: number | null
+          operating_days_per_week?: number | null
+          operating_hours_per_day?: number | null
+          updated_at?: string
+          user_id: string
+          window_type?: string | null
+        }
+        Update: {
+          building_vintage?: string | null
+          cooling_system_type?: string | null
+          created_at?: string
+          facility_id?: string
+          floor_area_m2?: number | null
+          heating_system_type?: string | null
+          id?: string
+          insulation_level?: string | null
+          lighting_type?: string | null
+          occupancy_count?: number | null
+          operating_days_per_week?: number | null
+          operating_hours_per_day?: number | null
+          updated_at?: string
+          user_id?: string
+          window_type?: string | null
+        }
+        Relationships: []
+      }
+      financial_analysis: {
+        Row: {
+          annual_cash_flow: Json | null
+          benefit_cost_ratio: number | null
+          created_at: string
+          discounted_payback_years: number | null
+          id: string
+          internal_rate_of_return: number | null
+          levelized_cost_of_energy: number | null
+          net_present_value: number | null
+          project_id: string
+          simple_payback_years: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          annual_cash_flow?: Json | null
+          benefit_cost_ratio?: number | null
+          created_at?: string
+          discounted_payback_years?: number | null
+          id?: string
+          internal_rate_of_return?: number | null
+          levelized_cost_of_energy?: number | null
+          net_present_value?: number | null
+          project_id: string
+          simple_payback_years?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          annual_cash_flow?: Json | null
+          benefit_cost_ratio?: number | null
+          created_at?: string
+          discounted_payback_years?: number | null
+          id?: string
+          internal_rate_of_return?: number | null
+          levelized_cost_of_energy?: number | null
+          net_present_value?: number | null
+          project_id?: string
+          simple_payback_years?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       performance_data: {
         Row: {
@@ -214,8 +457,60 @@ export type Database = {
         }
         Relationships: []
       }
+      project_location_data: {
+        Row: {
+          annual_solar_radiation: number | null
+          average_temperature: number | null
+          climate_zone: string | null
+          cooling_degree_days: number | null
+          created_at: string
+          elevation_m: number | null
+          heating_degree_days: number | null
+          id: string
+          latitude: number
+          longitude: number
+          project_id: string
+          updated_at: string
+          user_id: string
+          wind_resource_class: number | null
+        }
+        Insert: {
+          annual_solar_radiation?: number | null
+          average_temperature?: number | null
+          climate_zone?: string | null
+          cooling_degree_days?: number | null
+          created_at?: string
+          elevation_m?: number | null
+          heating_degree_days?: number | null
+          id?: string
+          latitude: number
+          longitude: number
+          project_id: string
+          updated_at?: string
+          user_id: string
+          wind_resource_class?: number | null
+        }
+        Update: {
+          annual_solar_radiation?: number | null
+          average_temperature?: number | null
+          climate_zone?: string | null
+          cooling_degree_days?: number | null
+          created_at?: string
+          elevation_m?: number | null
+          heating_degree_days?: number | null
+          id?: string
+          latitude?: number
+          longitude?: number
+          project_id?: string
+          updated_at?: string
+          user_id?: string
+          wind_resource_class?: number | null
+        }
+        Relationships: []
+      }
       projects: {
         Row: {
+          analysis_step: number | null
           annual_co2_reduction_tons: number | null
           annual_generation_kwh: number | null
           annual_savings: number | null
@@ -226,18 +521,22 @@ export type Database = {
           financial_risk_score: number | null
           id: string
           irr: number | null
+          is_completed: boolean | null
           lcoe: number | null
           name: string
           npv: number | null
           payback_years: number | null
+          project_description: string | null
           project_type: string
           status: string | null
           system_capacity_kw: number | null
           technical_risk_score: number | null
+          template_type: string | null
           updated_at: string
           user_id: string
         }
         Insert: {
+          analysis_step?: number | null
           annual_co2_reduction_tons?: number | null
           annual_generation_kwh?: number | null
           annual_savings?: number | null
@@ -248,18 +547,22 @@ export type Database = {
           financial_risk_score?: number | null
           id?: string
           irr?: number | null
+          is_completed?: boolean | null
           lcoe?: number | null
           name: string
           npv?: number | null
           payback_years?: number | null
+          project_description?: string | null
           project_type: string
           status?: string | null
           system_capacity_kw?: number | null
           technical_risk_score?: number | null
+          template_type?: string | null
           updated_at?: string
           user_id: string
         }
         Update: {
+          analysis_step?: number | null
           annual_co2_reduction_tons?: number | null
           annual_generation_kwh?: number | null
           annual_savings?: number | null
@@ -270,14 +573,17 @@ export type Database = {
           financial_risk_score?: number | null
           id?: string
           irr?: number | null
+          is_completed?: boolean | null
           lcoe?: number | null
           name?: string
           npv?: number | null
           payback_years?: number | null
+          project_description?: string | null
           project_type?: string
           status?: string | null
           system_capacity_kw?: number | null
           technical_risk_score?: number | null
+          template_type?: string | null
           updated_at?: string
           user_id?: string
         }
@@ -290,6 +596,54 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      risk_analysis: {
+        Row: {
+          created_at: string
+          financial_risk_score: number | null
+          id: string
+          market_risk_score: number | null
+          mitigation_strategies: string[] | null
+          monte_carlo_results: Json | null
+          overall_risk_score: number | null
+          project_id: string
+          regulatory_risk_score: number | null
+          sensitivity_parameters: Json | null
+          technical_risk_score: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          financial_risk_score?: number | null
+          id?: string
+          market_risk_score?: number | null
+          mitigation_strategies?: string[] | null
+          monte_carlo_results?: Json | null
+          overall_risk_score?: number | null
+          project_id: string
+          regulatory_risk_score?: number | null
+          sensitivity_parameters?: Json | null
+          technical_risk_score?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          financial_risk_score?: number | null
+          id?: string
+          market_risk_score?: number | null
+          mitigation_strategies?: string[] | null
+          monte_carlo_results?: Json | null
+          overall_risk_score?: number | null
+          project_id?: string
+          regulatory_risk_score?: number | null
+          sensitivity_parameters?: Json | null
+          technical_risk_score?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
       }
     }
     Views: {
