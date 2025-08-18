@@ -55,6 +55,8 @@ interface ProjectInfoStepProps {
 export default function ProjectInfoStep({ data, onUpdate, onNext }: ProjectInfoStepProps) {
   const [projectName, setProjectName] = useState(data.projectName || '');
   const [projectDescription, setProjectDescription] = useState(data.projectDescription || '');
+  const [facilityName, setFacilityName] = useState(data.facilityName || '');
+  const [projectCoordinator, setProjectCoordinator] = useState(data.projectCoordinator || '');
   const [selectedTemplate, setSelectedTemplate] = useState(data.templateType || '');
 
   const handleNext = () => {
@@ -62,12 +64,14 @@ export default function ProjectInfoStep({ data, onUpdate, onNext }: ProjectInfoS
       ...data,
       projectName,
       projectDescription,
+      facilityName,
+      projectCoordinator,
       templateType: selectedTemplate
     });
     onNext();
   };
 
-  const canProceed = projectName.trim() && selectedTemplate;
+  const canProceed = projectName.trim() && facilityName.trim() && projectCoordinator.trim() && selectedTemplate;
 
   return (
     <div className="space-y-6">
@@ -87,7 +91,29 @@ export default function ProjectInfoStep({ data, onUpdate, onNext }: ProjectInfoS
                   id="projectName"
                   value={projectName}
                   onChange={(e) => setProjectName(e.target.value)}
-                  placeholder="Enter project name"
+                  placeholder="e.g., Lagos Commercial Solar Installation"
+                  className="mt-1"
+                />
+              </div>
+              
+              <div>
+                <Label htmlFor="facilityName">Facility Name *</Label>
+                <Input
+                  id="facilityName"
+                  value={facilityName}
+                  onChange={(e) => setFacilityName(e.target.value)}
+                  placeholder="e.g., Main Production Facility"
+                  className="mt-1"
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="projectCoordinator">Project Coordinator *</Label>
+                <Input
+                  id="projectCoordinator"
+                  value={projectCoordinator}
+                  onChange={(e) => setProjectCoordinator(e.target.value)}
+                  placeholder="e.g., Eng. John Doe, P.E."
                   className="mt-1"
                 />
               </div>
@@ -98,7 +124,7 @@ export default function ProjectInfoStep({ data, onUpdate, onNext }: ProjectInfoS
                   id="projectDescription"
                   value={projectDescription}
                   onChange={(e) => setProjectDescription(e.target.value)}
-                  placeholder="Optional project description"
+                  placeholder="Brief description of the project goals and scope"
                   className="mt-1"
                   rows={4}
                 />
@@ -142,26 +168,26 @@ export default function ProjectInfoStep({ data, onUpdate, onNext }: ProjectInfoS
 
       <Card>
         <CardHeader>
-          <CardTitle>Getting Started</CardTitle>
+          <CardTitle className="text-green-600">🌱 Professional Energy Analysis Platform</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
             <p className="text-muted-foreground">
-              Welcome to Solar Flow Architect! This comprehensive analysis platform will guide you through 
-              a complete energy project assessment, from initial design to financial analysis and risk evaluation.
+              Welcome to Solar Flow Architect! This comprehensive NREL-validated analysis platform will guide you through 
+              a complete energy project assessment with real-time data integration, professional reporting, and Nigerian market specifics.
             </p>
             <div className="grid grid-cols-3 gap-4">
-              <div className="text-center p-4 border rounded-lg">
-                <div className="text-2xl font-bold text-primary">12</div>
-                <p className="text-sm text-muted-foreground">Analysis Steps</p>
+              <div className="text-center p-4 border border-green-200 rounded-lg bg-green-50">
+                <div className="text-2xl font-bold text-green-600">NREL</div>
+                <p className="text-sm text-muted-foreground">API Integration</p>
               </div>
-              <div className="text-center p-4 border rounded-lg">
-                <div className="text-2xl font-bold text-primary">25+</div>
-                <p className="text-sm text-muted-foreground">Key Metrics</p>
+              <div className="text-center p-4 border border-green-200 rounded-lg bg-green-50">
+                <div className="text-2xl font-bold text-green-600">25+</div>
+                <p className="text-sm text-muted-foreground">Analysis Metrics</p>
               </div>
-              <div className="text-center p-4 border rounded-lg">
-                <div className="text-2xl font-bold text-primary">Pro</div>
-                <p className="text-sm text-muted-foreground">Reports</p>
+              <div className="text-center p-4 border border-green-200 rounded-lg bg-green-50">
+                <div className="text-2xl font-bold text-green-600">₦</div>
+                <p className="text-sm text-muted-foreground">Naira Reports</p>
               </div>
             </div>
           </div>
@@ -172,7 +198,7 @@ export default function ProjectInfoStep({ data, onUpdate, onNext }: ProjectInfoS
         <Button 
           onClick={handleNext} 
           disabled={!canProceed}
-          className="flex items-center gap-2"
+          className="flex items-center gap-2 bg-green-600 hover:bg-green-700"
         >
           Continue to Location
           <ChevronRight className="h-4 w-4" />
