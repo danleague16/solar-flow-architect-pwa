@@ -3,7 +3,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { DollarSign, ChevronLeft, ChevronRight, Calculator } from 'lucide-react';
+import { Textarea } from "@/components/ui/textarea";
+import { DollarSign, ChevronLeft, ChevronRight, Calculator, Package, Zap } from 'lucide-react';
 import { formatNaira, NIGERIA_ELECTRICITY_RATES } from '@/lib/currency';
 
 interface CostAnalysisStepProps {
@@ -19,6 +20,14 @@ export default function CostAnalysisStep({ data, onUpdate, onNext, onPrevious }:
   const [softCosts, setSoftCosts] = useState(data.costAnalysis?.softCosts || '');
   const [annualOMCost, setAnnualOMCost] = useState(data.costAnalysis?.annualOMCost || '');
   const [electricityRate, setElectricityRate] = useState(data.costAnalysis?.electricityRate || NIGERIA_ELECTRICITY_RATES.COMMERCIAL.toString());
+  const [components, setComponents] = useState(data.costAnalysis?.components || [
+    { name: 'Monocrystalline Solar Panels (500W x 20)', price: 2400000, quantity: 1 },
+    { name: 'Pure Sine Wave Inverter (10kW)', price: 850000, quantity: 1 },
+    { name: 'MPPT Charge Controller (60A)', price: 180000, quantity: 2 },
+    { name: 'Deep Cycle Lithium Batteries (200Ah)', price: 320000, quantity: 4 },
+    { name: 'Mounting System & Rails', price: 240000, quantity: 1 },
+    { name: 'DC/AC Breakers & Protection', price: 120000, quantity: 1 },
+  ]);
 
   const handleNext = () => {
     onUpdate({
@@ -28,10 +37,25 @@ export default function CostAnalysisStep({ data, onUpdate, onNext, onPrevious }:
         installationCost: installationCost ? parseFloat(installationCost) : 0,
         softCosts: softCosts ? parseFloat(softCosts) : 0,
         annualOMCost: annualOMCost ? parseFloat(annualOMCost) : 0,
-        electricityRate: electricityRate ? parseFloat(electricityRate) : NIGERIA_ELECTRICITY_RATES.COMMERCIAL
+        electricityRate: electricityRate ? parseFloat(electricityRate) : NIGERIA_ELECTRICITY_RATES.COMMERCIAL,
+        components: components
       }
     });
     onNext();
+  };
+
+  const addComponent = () => {
+    setComponents([...components, { name: '', price: 0, quantity: 1 }]);
+  };
+
+  const updateComponent = (index: number, field: string, value: any) => {
+    const updated = [...components];
+    updated[index] = { ...updated[index], [field]: value };
+    setComponents(updated);
+  };
+
+  const removeComponent = (index: number) => {
+    setComponents(components.filter((_, i) => i !== index));
   };
 
   const totalCapitalCost = (parseFloat(equipmentCost) || 0) + 
@@ -49,21 +73,88 @@ export default function CostAnalysisStep({ data, onUpdate, onNext, onPrevious }:
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
+          {/* Component Breakdown Section */}
+          <Card className="border-primary/20">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-lg">
+                <Package className="h-5 w-5" />
+                Solar System Components
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {components.map((component, index) => (
+                <div key={index} className="grid grid-cols-12 gap-3 items-center p-3 border rounded-lg">
+                  <div className="col-span-5">
+                    <Input
+                      placeholder="Component name"
+                      value={component.name}
+                      onChange={(e) => updateComponent(index, 'name', e.target.value)}
+                      className="text-sm"
+                    />
+                  </div>
+                  <div className="col-span-3">
+                    <Input
+                      type="number"
+                      placeholder="Price (₦)"
+                      value={component.price}
+                      onChange={(e) => updateComponent(index, 'price', parseFloat(e.target.value) || 0)}
+                      className="text-sm"
+                    />
+                  </div>
+                  <div className="col-span-2">
+                    <Input
+                      type="number"
+                      placeholder="Qty"
+                      value={component.quantity}
+                      onChange={(e) => updateComponent(index, 'quantity', parseInt(e.target.value) || 1)}
+                      className="text-sm"
+                    />
+                  </div>
+                  <div className="col-span-2 text-right">
+                    <span className="text-sm font-semibold text-primary">
+                      {formatNaira(component.price * component.quantity)}
+                    </span>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => removeComponent(index)}
+                      className="ml-2 text-destructive"
+                    >
+                      ×
+                    </Button>
+                  </div>
+                </div>
+              ))}
+              <Button variant="outline" onClick={addComponent} className="w-full">
+                Add Component
+              </Button>
+              <div className="pt-3 border-t">
+                <div className="flex justify-between font-semibold text-lg">
+                  <span>Total Equipment Cost:</span>
+                  <span className="text-primary">
+                    {formatNaira(components.reduce((sum, comp) => sum + (comp.price * comp.quantity), 0))}
+                  </span>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="space-y-4">
               <div>
-                <Label htmlFor="equipmentCost">Equipment Cost (₦) *</Label>
+                <Label htmlFor="equipmentCost">Total Equipment Cost (₦) *</Label>
                 <Input
                   id="equipmentCost"
                   type="number"
                   step="100000"
-                  value={equipmentCost}
+                  value={components.reduce((sum, comp) => sum + (comp.price * comp.quantity), 0)}
                   onChange={(e) => setEquipmentCost(e.target.value)}
-                  placeholder="Enter equipment cost in Naira"
+                  placeholder="Auto-calculated from components"
                   className="mt-1"
+                  readOnly
                 />
                 <p className="text-xs text-muted-foreground mt-1">
-                  Includes solar panels, inverters, mounting systems
+                  Auto-calculated from component breakdown above
                 </p>
               </div>
               
