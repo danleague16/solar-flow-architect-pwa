@@ -4,8 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { DollarSign, ChevronLeft, ChevronRight, Calculator, Package, Zap } from 'lucide-react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { DollarSign, ChevronLeft, ChevronRight, Calculator, Package, Zap, Eye, List } from 'lucide-react';
 import { formatNaira, NIGERIA_ELECTRICITY_RATES } from '@/lib/currency';
+import VisualCostAnalysis from '../VisualCostAnalysis';
 
 interface CostAnalysisStepProps {
   data: any;
@@ -33,7 +35,7 @@ export default function CostAnalysisStep({ data, onUpdate, onNext, onPrevious }:
     onUpdate({
       ...data,
       costAnalysis: {
-        equipmentCost: equipmentCost ? parseFloat(equipmentCost) : 0,
+        equipmentCost: calculatedEquipmentCost,
         installationCost: installationCost ? parseFloat(installationCost) : 0,
         softCosts: softCosts ? parseFloat(softCosts) : 0,
         annualOMCost: annualOMCost ? parseFloat(annualOMCost) : 0,
@@ -58,10 +60,11 @@ export default function CostAnalysisStep({ data, onUpdate, onNext, onPrevious }:
     setComponents(components.filter((_, i) => i !== index));
   };
 
-  const totalCapitalCost = (parseFloat(equipmentCost) || 0) + 
+  const calculatedEquipmentCost = components.reduce((sum, comp) => sum + (comp.price * comp.quantity), 0);
+  const totalCapitalCost = calculatedEquipmentCost + 
                            (parseFloat(installationCost) || 0) + 
                            (parseFloat(softCosts) || 0);
-  const canProceed = equipmentCost;
+  const canProceed = calculatedEquipmentCost > 0;
 
   return (
     <div className="space-y-6">
@@ -72,7 +75,21 @@ export default function CostAnalysisStep({ data, onUpdate, onNext, onPrevious }:
             Cost Analysis (Nigerian Naira)
           </CardTitle>
         </CardHeader>
-        <CardContent className="space-y-6">
+        <CardContent>
+          <Tabs defaultValue="traditional" className="w-full">
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="traditional" className="flex items-center gap-2">
+                <List className="h-4 w-4" />
+                Traditional View
+              </TabsTrigger>
+              <TabsTrigger value="visual" className="flex items-center gap-2">
+                <Eye className="h-4 w-4" />
+                Visual Analysis
+              </TabsTrigger>
+            </TabsList>
+            
+            <TabsContent value="traditional" className="mt-6">
+               <div className="space-y-6">
           {/* Component Breakdown Section */}
           <Card className="border-primary/20">
             <CardHeader>
@@ -132,7 +149,7 @@ export default function CostAnalysisStep({ data, onUpdate, onNext, onPrevious }:
                 <div className="flex justify-between font-semibold text-lg">
                   <span>Total Equipment Cost:</span>
                   <span className="text-primary">
-                    {formatNaira(components.reduce((sum, comp) => sum + (comp.price * comp.quantity), 0))}
+                    {formatNaira(calculatedEquipmentCost)}
                   </span>
                 </div>
               </div>
@@ -147,7 +164,7 @@ export default function CostAnalysisStep({ data, onUpdate, onNext, onPrevious }:
                   id="equipmentCost"
                   type="number"
                   step="100000"
-                  value={components.reduce((sum, comp) => sum + (comp.price * comp.quantity), 0)}
+                  value={calculatedEquipmentCost}
                   onChange={(e) => setEquipmentCost(e.target.value)}
                   placeholder="Auto-calculated from components"
                   className="mt-1"
@@ -281,8 +298,22 @@ export default function CostAnalysisStep({ data, onUpdate, onNext, onPrevious }:
               </div>
             </div>
           </div>
-        </CardContent>
-      </Card>
+                </div>
+              </TabsContent>
+              
+              <TabsContent value="visual" className="mt-6">
+                <VisualCostAnalysis 
+                  data={data} 
+                  onUpdate={onUpdate}
+                  components={components}
+                  onComponentsUpdate={setComponents}
+                  isCoordinator={true}
+                  userRole="coordinator"
+                />
+              </TabsContent>
+            </Tabs>
+          </CardContent>
+        </Card>
 
       <div className="flex justify-between">
         <Button variant="outline" onClick={onPrevious} className="flex items-center gap-2">

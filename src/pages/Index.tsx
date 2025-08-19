@@ -147,8 +147,12 @@ const Index = () => {
       case 'new':
         toast({
           title: "New Project",
-          description: "Starting a new solar system design project.",
+          description: "Starting a new solar project design.",
         });
+        break;
+      case 'wizard':
+        // Navigate to wizard page
+        window.location.href = '/wizard';
         break;
       case 'save':
         toast({

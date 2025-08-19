@@ -1,0 +1,215 @@
+<svg width="300" height="200" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D Charge Controller Gradients -->
+    <linearGradient id="controllerTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:1" />
+      <stop offset="30%" style="stop-color:#d97706;stop-opacity:1" />
+      <stop offset="70%" style="stop-color:#b45309;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#92400e;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="controllerSide" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#92400e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#78350f;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="displayGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1f2937;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#111827;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="terminalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#9ca3af;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#6b7280;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4b5563;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="heatsinkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e5e7eb;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#d1d5db;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#9ca3af;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Shadow and Lighting Effects -->
+    <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="4" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+    
+    <filter id="innerShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feOffset dx="0" dy="0"/>
+      <feGaussianBlur stdDeviation="2" result="offset-blur"/>
+      <feFlood flood-color="#000000" flood-opacity="0.2"/>
+      <feComposite in2="offset-blur" operator="in"/>
+    </filter>
+    
+    <!-- Metallic Reflection -->
+    <linearGradient id="metallicReflection" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.6" />
+      <stop offset="50%" style="stop-color:#ffffff;stop-opacity:0.1" />
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0.3" />
+    </linearGradient>
+    
+    <!-- LED Glow Effect -->
+    <filter id="ledGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- 3D Base Shadow -->
+  <ellipse cx="150" cy="185" rx="110" ry="10" fill="#000000" opacity="0.2"/>
+  
+  <!-- 3D Side Panel (Right) -->
+  <polygon points="230,40 240,30 240,130 230,140" fill="url(#controllerSide)" opacity="0.8"/>
+  
+  <!-- 3D Side Panel (Bottom) -->
+  <polygon points="60,140 70,150 230,150 240,140" fill="url(#controllerSide)" opacity="0.6"/>
+  
+  <!-- Main Controller Body with 3D effect -->
+  <rect x="60" y="40" width="170" height="100" fill="url(#controllerTop)" rx="8" filter="url(#dropShadow)"/>
+  
+  <!-- Controller Case Details -->
+  <rect x="65" y="45" width="160" height="90" fill="#d97706" rx="6" opacity="0.8"/>
+  
+  <!-- Heat Sink Fins (Top) -->
+  <g>
+    <rect x="70" y="35" width="20" height="3" fill="url(#heatsinkGradient)" rx="1"/>
+    <rect x="95" y="35" width="20" height="3" fill="url(#heatsinkGradient)" rx="1"/>
+    <rect x="120" y="35" width="20" height="3" fill="url(#heatsinkGradient)" rx="1"/>
+    <rect x="145" y="35" width="20" height="3" fill="url(#heatsinkGradient)" rx="1"/>
+    <rect x="170" y="35" width="20" height="3" fill="url(#heatsinkGradient)" rx="1"/>
+    <rect x="195" y="35" width="20" height="3" fill="url(#heatsinkGradient)" rx="1"/>
+  </g>
+  
+  <!-- LCD Display with 3D effect -->
+  <rect x="80" y="55" width="70" height="35" fill="url(#displayGradient)" rx="4" filter="url(#dropShadow)"/>
+  <rect x="82" y="57" width="66" height="31" fill="#111827" rx="3"/>
+  
+  <!-- Display Content -->
+  <text x="115" y="67" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#10b981" font-weight="bold">MPPT 60A</text>
+  <text x="115" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#3b82f6" font-weight="bold">24.8V</text>
+  <text x="115" y="84" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#fbbf24">15.2A • 377W</text>
+  
+  <!-- Status LEDs with glow effect -->
+  <g>
+    <circle cx="170" cy="60" r="3" fill="#10b981" filter="url(#ledGlow)"/>
+    <text x="177" y="63" font-family="Arial, sans-serif" font-size="6" fill="#059669">BULK</text>
+  </g>
+  <g>
+    <circle cx="170" cy="70" r="3" fill="#3b82f6" filter="url(#ledGlow)"/>
+    <text x="177" y="73" font-family="Arial, sans-serif" font-size="6" fill="#1e40af">FLOAT</text>
+  </g>
+  <g>
+    <circle cx="170" cy="80" r="3" fill="#6b7280" filter="url(#ledGlow)" opacity="0.5"/>
+    <text x="177" y="83" font-family="Arial, sans-serif" font-size="6" fill="#4b5563">ERROR</text>
+  </g>
+  
+  <!-- Solar Panel Terminals -->
+  <g>
+    <rect x="70" y="100" width="12" height="8" fill="#dc2626" rx="2"/>
+    <text x="76" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#ffffff" font-weight="bold">PV+</text>
+    <rect x="85" y="100" width="12" height="8" fill="#1f2937" rx="2"/>
+    <text x="91" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#ffffff" font-weight="bold">PV-</text>
+  </g>
+  
+  <!-- Battery Terminals -->
+  <g>
+    <rect x="130" y="100" width="12" height="8" fill="#dc2626" rx="2"/>
+    <text x="136" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#ffffff" font-weight="bold">BAT+</text>
+    <rect x="145" y="100" width="12" height="8" fill="#1f2937" rx="2"/>
+    <text x="151" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#ffffff" font-weight="bold">BAT-</text>
+  </g>
+  
+  <!-- Load Terminals -->
+  <g>
+    <rect x="180" y="100" width="12" height="8" fill="#059669" rx="2"/>
+    <text x="186" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#ffffff" font-weight="bold">LOAD+</text>
+    <rect x="195" y="100" width="12" height="8" fill="#047857" rx="2"/>
+    <text x="201" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#ffffff" font-weight="bold">LOAD-</text>
+  </g>
+  
+  <!-- Control Buttons -->
+  <g>
+    <circle cx="200" cy="65" r="6" fill="#374151" filter="url(#dropShadow)"/>
+    <circle cx="200" cy="65" r="4" fill="#4b5563"/>
+    <text x="200" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#ffffff" font-weight="bold">SET</text>
+  </g>
+  <g>
+    <circle cx="215" cy="65" r="6" fill="#374151" filter="url(#dropShadow)"/>
+    <circle cx="215" cy="65" r="4" fill="#4b5563"/>
+    <text x="215" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#ffffff" font-weight="bold">UP</text>
+  </g>
+  <g>
+    <circle cx="200" cy="80" r="6" fill="#374151" filter="url(#dropShadow)"/>
+    <circle cx="200" cy="80" r="4" fill="#4b5563"/>
+    <text x="200" y="83" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#ffffff" font-weight="bold">ESC</text>
+  </g>
+  <g>
+    <circle cx="215" cy="80" r="6" fill="#374151" filter="url(#dropShadow)"/>
+    <circle cx="215" cy="80" r="4" fill="#4b5563"/>
+    <text x="215" y="83" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#ffffff" font-weight="bold">DN</text>
+  </g>
+  
+  <!-- Communication Port -->
+  <rect x="70" y="115" width="20" height="8" fill="#1f2937" rx="2"/>
+  <text x="80" y="121" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#6b7280">RS485</text>
+  
+  <!-- Temperature Sensor Port -->
+  <rect x="100" y="115" width="15" height="8" fill="#3b82f6" rx="2"/>
+  <text x="107.5" y="121" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#ffffff" font-weight="bold">TEMP</text>
+  
+  <!-- Brand Label with 3D effect -->
+  <rect x="130" y="115" width="50" height="10" fill="url(#metallicReflection)" rx="2" filter="url(#dropShadow)"/>
+  <rect x="131" y="116" width="48" height="8" fill="#ffffff" rx="1" opacity="0.9"/>
+  <text x="155" y="122" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#d97706" font-weight="bold">VICTRON</text>
+  
+  <!-- Model and Specifications -->
+  <text x="150" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#b45309" font-weight="bold">SmartSolar MPPT 100/50</text>
+  <text x="150" y="177" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#6b7280">Maximum Power Point Tracking • 99.3% Efficiency</text>
+  
+  <!-- Efficiency Badge -->
+  <rect x="185" y="115" width="35" height="10" fill="#10b981" rx="2" opacity="0.9"/>
+  <text x="202.5" y="122" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#ffffff" font-weight="bold">99.3% EFF</text>
+  
+  <!-- Metallic Reflection Effect -->
+  <rect x="60" y="40" width="50" height="25" fill="url(#metallicReflection)" rx="8" opacity="0.4"/>
+  
+  <!-- Ventilation Holes -->
+  <g opacity="0.6">
+    <circle cx="75" cy="50" r="1" fill="#b45309"/>
+    <circle cx="80" cy="50" r="1" fill="#b45309"/>
+    <circle cx="85" cy="50" r="1" fill="#b45309"/>
+    <circle cx="75" cy="55" r="1" fill="#b45309"/>
+    <circle cx="80" cy="55" r="1" fill="#b45309"/>
+    <circle cx="85" cy="55" r="1" fill="#b45309"/>
+  </g>
+  
+  <!-- Charging Algorithm Indicator -->
+  <rect x="160" y="55" width="8" height="30" fill="#374151" rx="2"/>
+  <rect x="161" y="56" width="6" height="28" fill="#1f2937" rx="1"/>
+  
+  <!-- Charging stages visualization -->
+  <rect x="162" y="75" width="4" height="8" fill="#10b981" rx="1"/>
+  <rect x="162" y="68" width="4" height="6" fill="#fbbf24" rx="1"/>
+  <rect x="162" y="58" width="4" height="9" fill="#3b82f6" rx="1"/>
+  
+  <!-- Stage Labels -->
+  <text x="155" y="62" font-family="Arial, sans-serif" font-size="4" fill="#6b7280">BULK</text>
+  <text x="155" y="71" font-family="Arial, sans-serif" font-size="4" fill="#6b7280">ABS</text>
+  <text x="155" y="80" font-family="Arial, sans-serif" font-size="4" fill="#6b7280">FLOAT</text>
+  
+  <!-- Safety Certification -->
+  <circle cx="210" cy="50" r="8" fill="#fbbf24" opacity="0.9"/>
+  <text x="210" y="53" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#92400e" font-weight="bold">CE</text>
+  
+  <!-- Bluetooth Indicator -->
+  <rect x="190" y="115" width="12" height="8" fill="#3b82f6" rx="2" opacity="0.9"/>
+  <text x="196" y="121" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#ffffff" font-weight="bold">BT</text>
+  
+  <!-- Fuse Rating -->
+  <rect x="205" y="115" width="15" height="8" fill="#ef4444" rx="2" opacity="0.9"/>
+  <text x="212.5" y="121" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#ffffff" font-weight="bold">60A</text>
+</svg>

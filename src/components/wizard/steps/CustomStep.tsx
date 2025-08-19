@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Settings, ChevronLeft, CheckCircle } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 interface CustomStepProps {
   data: any;
@@ -9,7 +10,58 @@ interface CustomStepProps {
   onPrevious: () => void;
 }
 
+
+
 export default function CustomStep({ data, onUpdate, onPrevious }: CustomStepProps) {
+  const { toast } = useToast();
+  const [isProcessing, setIsProcessing] = useState(false);
+
+  const handleCompleteProject = async () => {
+    setIsProcessing(true);
+    
+    try {
+      // Save project data locally
+      const projectData = {
+        name: data.projectInfo?.name || `Solar Project - ${new Date().toLocaleDateString()}`,
+        description: `Solar installation project generated from Solar Flow Architect`,
+        customerInfo: data.customerInfo,
+        projectInfo: data.projectInfo,
+        systemDesign: data.systemDesign,
+        energyAnalysis: data.energyAnalysis,
+        financialAnalysis: data.financialAnalysis,
+        completedAt: new Date().toISOString()
+      };
+      
+      // Store in localStorage for now
+      const existingProjects = JSON.parse(localStorage.getItem('solarProjects') || '[]');
+      existingProjects.push(projectData);
+      localStorage.setItem('solarProjects', JSON.stringify(existingProjects));
+      
+      toast({
+        title: "Project Saved",
+        description: "Your solar project has been saved successfully!",
+      });
+    } catch (error) {
+      console.error('Failed to save project:', error);
+      toast({
+        title: "Save Failed",
+        description: "Failed to save project data",
+        variant: "destructive",
+      });
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const handleCompleteAnalysis = async () => {
+    await handleCompleteProject();
+    
+    toast({
+      title: "Analysis Complete",
+      description: "Your energy analysis has been completed successfully!",
+    });
+  };
+
   return (
     <div className="space-y-6">
       <Card>
@@ -50,9 +102,7 @@ export default function CustomStep({ data, onUpdate, onPrevious }: CustomStepPro
                     Run Sensitivity Analysis
                   </Button>
                 </div>
-              </div>
 
-              <div className="space-y-4">
                 <div className="p-4 border rounded-lg">
                   <h4 className="font-medium">Monte Carlo Simulation</h4>
                   <p className="text-sm text-muted-foreground mb-3">
@@ -62,7 +112,9 @@ export default function CustomStep({ data, onUpdate, onPrevious }: CustomStepPro
                     Run Simulation
                   </Button>
                 </div>
-                
+              </div>
+               
+              <div className="space-y-4">
                 <div className="p-4 border rounded-lg">
                   <h4 className="font-medium">Custom Workflows</h4>
                   <p className="text-sm text-muted-foreground mb-3">
@@ -71,6 +123,16 @@ export default function CustomStep({ data, onUpdate, onPrevious }: CustomStepPro
                   <Button variant="outline" className="w-full">
                     Create Workflow
                   </Button>
+                </div>
+
+                {/* Project Completion */}
+                <div className="p-6 border rounded-lg bg-green-50 border-green-200">
+                  <div className="space-y-3">
+                    <h4 className="font-medium text-green-900">Project Completion</h4>
+                    <p className="text-sm text-green-700">
+                      Your project data will be saved locally for future reference.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -84,6 +146,8 @@ export default function CustomStep({ data, onUpdate, onPrevious }: CustomStepPro
                 <p><span className="font-medium">Payback:</span> {data.financialAnalysis?.paybackPeriod?.toFixed(1) || 'N/A'} years</p>
               </div>
             </div>
+            
+
           </div>
         </CardContent>
       </Card>
@@ -93,8 +157,12 @@ export default function CustomStep({ data, onUpdate, onPrevious }: CustomStepPro
           <ChevronLeft className="h-4 w-4" />
           Back to Reports
         </Button>
-        <Button className="bg-green-600 hover:bg-green-700">
-          Complete Analysis
+        <Button 
+          className="bg-green-600 hover:bg-green-700"
+          onClick={handleCompleteAnalysis}
+          disabled={isProcessing}
+        >
+          {isProcessing ? 'Saving...' : 'Complete Analysis'}
         </Button>
       </div>
     </div>

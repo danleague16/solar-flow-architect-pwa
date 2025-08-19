@@ -3,12 +3,14 @@ import React, { useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
+import { useNavigate } from 'react-router-dom';
+import OpenSolarModal from './OpenSolarModal';
 import {
   Home, Zap, Settings, BarChart3, FileText, Download,
   Plus, Copy, Save, FolderOpen, Calculator, Sun,
   Battery, Cpu, Cable, Eye, Play, Square,
   Grid3X3, Layers, Move, RotateCcw, ZoomIn, ZoomOut,
-  MapPin, TrendingUp
+  MapPin, TrendingUp, Wand2, Globe, ExternalLink
 } from 'lucide-react';
 
 interface RibbonProps {
@@ -18,6 +20,9 @@ interface RibbonProps {
 }
 
 const Ribbon: React.FC<RibbonProps> = ({ activeTab, onTabChange, onToolSelect }) => {
+  const navigate = useNavigate();
+  const [isOpenSolarModalOpen, setIsOpenSolarModalOpen] = useState(false);
+  
   const tabs = [
     { id: 'home', label: 'Home', icon: Home },
     { id: 'design', label: 'Design', icon: Zap },
@@ -61,6 +66,18 @@ const Ribbon: React.FC<RibbonProps> = ({ activeTab, onTabChange, onToolSelect })
                 <Button variant="ghost" size="sm" className="ribbon-group" onClick={() => onToolSelect('sizing')}>
                   <Settings className="h-4 w-4" />
                   <span className="text-xs">Auto Size</span>
+                </Button>
+                <Button variant="ghost" size="sm" className="ribbon-group" onClick={() => onToolSelect('wizard')}>
+                  <Wand2 className="h-4 w-4" />
+                  <span className="text-xs">Wizard</span>
+                </Button>
+                <Button variant="ghost" size="sm" className="ribbon-group" onClick={() => navigate('/pvgis')}>
+                  <Globe className="h-4 w-4" />
+                  <span className="text-xs">PVGIS</span>
+                </Button>
+                <Button variant="ghost" size="sm" className="ribbon-group" onClick={() => setIsOpenSolarModalOpen(true)}>
+                  <ExternalLink className="h-4 w-4" />
+                  <span className="text-xs">OpenSolar</span>
                 </Button>
               </div>
             </div>
@@ -253,6 +270,12 @@ const Ribbon: React.FC<RibbonProps> = ({ activeTab, onTabChange, onToolSelect })
       <div className="bg-white/50 backdrop-blur-sm min-h-[80px] flex items-center">
         {renderTabContent()}
       </div>
+      
+      {/* OpenSolar Modal */}
+      <OpenSolarModal 
+        isOpen={isOpenSolarModalOpen} 
+        onClose={() => setIsOpenSolarModalOpen(false)} 
+      />
     </Card>
   );
 };

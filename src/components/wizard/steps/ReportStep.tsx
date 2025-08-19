@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { FileBarChart, ChevronLeft, ChevronRight, Download } from 'lucide-react';
 import PDFGenerator from '../PDFGenerator';
+import ComprehensivePDFGenerator from '../ComprehensivePDFGenerator';
 import { formatNaira } from '@/lib/currency';
 
 interface ReportStepProps {
@@ -54,6 +55,18 @@ export default function ReportStep({ data, onUpdate, onNext, onPrevious }: Repor
                 <p className="font-semibold">{analysisResults.paybackYears.toFixed(1)} years</p>
               </div>
             </div>
+          </div>
+
+          {/* Comprehensive PDF Report - Featured */}
+          <div className="mb-6 p-6 border-2 border-primary/20 rounded-lg bg-gradient-to-r from-primary/5 to-green-50">
+            <h4 className="font-semibold text-lg mb-3 text-primary">📋 Complete Analysis Report</h4>
+            <p className="text-sm text-muted-foreground mb-4">
+              Download a comprehensive PDF report containing all analysis data from every step: 
+              Site location & climate, Building characteristics, System design & performance, 
+              Capital & operating costs, Environmental impact, Economic viability, Risk analysis, 
+              Data validation, and Performance benchmarking.
+            </p>
+            <ComprehensivePDFGenerator projectData={data} analysisResults={analysisResults} />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

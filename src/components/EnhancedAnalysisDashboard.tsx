@@ -11,6 +11,7 @@ import { SystemPerformanceAnalyzer } from '@/components/analysis/SystemPerforman
 import { RealTimeMonitoringDashboard } from '@/components/monitoring/RealTimeMonitoringDashboard';
 import { MTRSystem } from '@/components/monitoring/MTRSystem';
 import LocationPickerMap from '@/components/LocationPickerMap';
+
 import { Facility, Project } from '@/types/portfolio';
 
 interface EnhancedAnalysisDashboardProps {
@@ -158,6 +159,8 @@ export const EnhancedAnalysisDashboard: React.FC<EnhancedAnalysisDashboardProps>
           </CardContent>
         </Card>
       </div>
+
+
 
       {/* Main Analysis Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">

@@ -1,0 +1,254 @@
+<svg width="300" height="200" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 3D Protection System Gradients -->
+    <linearGradient id="combinerTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f3f4f6;stop-opacity:1" />
+      <stop offset="30%" style="stop-color:#e5e7eb;stop-opacity:1" />
+      <stop offset="70%" style="stop-color:#d1d5db;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#9ca3af;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="combinerSide" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#9ca3af;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#6b7280;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="breakerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1f2937;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#374151;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#111827;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="fuseGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#f59e0b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d97706;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="surgeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#1d4ed8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e40af;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Shadow and Lighting Effects -->
+    <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="3" dy="6" stdDeviation="4" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+    
+    <filter id="innerShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feOffset dx="0" dy="0"/>
+      <feGaussianBlur stdDeviation="2" result="offset-blur"/>
+      <feFlood flood-color="#000000" flood-opacity="0.2"/>
+      <feComposite in2="offset-blur" operator="in"/>
+    </filter>
+    
+    <!-- Metallic Reflection -->
+    <linearGradient id="metallicReflection" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.7" />
+      <stop offset="50%" style="stop-color:#ffffff;stop-opacity:0.1" />
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0.4" />
+    </linearGradient>
+    
+    <!-- LED Glow Effect -->
+    <filter id="ledGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- Warning Stripes Pattern -->
+    <pattern id="warningStripes" patternUnits="userSpaceOnUse" width="8" height="8">
+      <rect width="8" height="8" fill="#fbbf24"/>
+      <rect width="4" height="8" fill="#f59e0b"/>
+    </pattern>
+  </defs>
+  
+  <!-- 3D Base Shadow -->
+  <ellipse cx="150" cy="185" rx="120" ry="8" fill="#000000" opacity="0.2"/>
+  
+  <!-- Main Combiner Box with 3D effect -->
+  <!-- 3D Side Panel (Right) -->
+  <polygon points="200,50 210,40 210,120 200,130" fill="url(#combinerSide)" opacity="0.8"/>
+  
+  <!-- 3D Side Panel (Bottom) -->
+  <polygon points="80,130 90,140 200,140 210,130" fill="url(#combinerSide)" opacity="0.6"/>
+  
+  <!-- Main Combiner Body -->
+  <rect x="80" y="50" width="120" height="80" fill="url(#combinerTop)" rx="6" filter="url(#dropShadow)"/>
+  
+  <!-- Combiner Box Details -->
+  <rect x="85" y="55" width="110" height="70" fill="#e5e7eb" rx="4" opacity="0.9"/>
+  
+  <!-- Hinged Door with Handle -->
+  <rect x="85" y="55" width="110" height="70" fill="none" stroke="#9ca3af" stroke-width="2" rx="4"/>
+  <rect x="180" y="85" width="8" height="15" fill="url(#breakerGradient)" rx="2" filter="url(#dropShadow)"/>
+  <circle cx="184" cy="92.5" r="2" fill="#6b7280"/>
+  
+  <!-- DC Breakers Inside Combiner -->
+  <g>
+    <!-- Breaker 1 -->
+    <rect x="95" y="65" width="15" height="25" fill="url(#breakerGradient)" rx="2" filter="url(#dropShadow)"/>
+    <rect x="97" y="67" width="11" height="21" fill="#374151" rx="1"/>
+    <rect x="99" y="75" width="7" height="8" fill="#dc2626" rx="1"/>
+    <text x="102.5" y="81" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#ffffff" font-weight="bold">20A</text>
+    
+    <!-- Breaker 2 -->
+    <rect x="115" y="65" width="15" height="25" fill="url(#breakerGradient)" rx="2" filter="url(#dropShadow)"/>
+    <rect x="117" y="67" width="11" height="21" fill="#374151" rx="1"/>
+    <rect x="119" y="75" width="7" height="8" fill="#10b981" rx="1"/>
+    <text x="122.5" y="81" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#ffffff" font-weight="bold">20A</text>
+    
+    <!-- Breaker 3 -->
+    <rect x="135" y="65" width="15" height="25" fill="url(#breakerGradient)" rx="2" filter="url(#dropShadow)"/>
+    <rect x="137" y="67" width="11" height="21" fill="#374151" rx="1"/>
+    <rect x="139" y="75" width="7" height="8" fill="#10b981" rx="1"/>
+    <text x="142.5" y="81" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#ffffff" font-weight="bold">20A</text>
+    
+    <!-- Breaker 4 -->
+    <rect x="155" y="65" width="15" height="25" fill="url(#breakerGradient)" rx="2" filter="url(#dropShadow)"/>
+    <rect x="157" y="67" width="11" height="21" fill="#374151" rx="1"/>
+    <rect x="159" y="75" width="7" height="8" fill="#6b7280" rx="1"/>
+    <text x="162.5" y="81" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#ffffff" font-weight="bold">20A</text>
+  </g>
+  
+  <!-- Input/Output Terminals -->
+  <g>
+    <!-- Positive Bus Bar -->
+    <rect x="90" y="100" width="80" height="6" fill="#dc2626" rx="1"/>
+    <text x="130" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#ffffff" font-weight="bold">DC+ BUS</text>
+    
+    <!-- Negative Bus Bar -->
+    <rect x="90" y="110" width="80" height="6" fill="#1f2937" rx="1"/>
+    <text x="130" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#ffffff" font-weight="bold">DC- BUS</text>
+  </g>
+  
+  <!-- Fuse Holders -->
+  <g>
+    <!-- Fuse 1 -->
+    <rect x="30" y="70" width="25" height="8" fill="url(#fuseGradient)" rx="2" filter="url(#dropShadow)"/>
+    <rect x="32" y="72" width="21" height="4" fill="#f59e0b" rx="1"/>
+    <circle cx="42.5" cy="74" r="1.5" fill="#d97706"/>
+    <text x="42.5" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#92400e" font-weight="bold">30A FUSE</text>
+    
+    <!-- Fuse 2 -->
+    <rect x="30" y="85" width="25" height="8" fill="url(#fuseGradient)" rx="2" filter="url(#dropShadow)"/>
+    <rect x="32" y="87" width="21" height="4" fill="#f59e0b" rx="1"/>
+    <circle cx="42.5" cy="89" r="1.5" fill="#d97706"/>
+    <text x="42.5" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#92400e" font-weight="bold">30A FUSE</text>
+  </g>
+  
+  <!-- Surge Protection Device -->
+  <g>
+    <polygon points="220,70 230,60 270,60 280,70" fill="url(#combinerSide)" opacity="0.8"/>
+    <polygon points="220,110 230,120 270,120 280,110" fill="url(#combinerSide)" opacity="0.6"/>
+    <rect x="220" y="70" width="60" height="40" fill="url(#surgeGradient)" rx="4" filter="url(#dropShadow)"/>
+    <rect x="225" y="75" width="50" height="30" fill="#1d4ed8" rx="3" opacity="0.9"/>
+    
+    <!-- SPD Status Indicators -->
+    <circle cx="235" cy="85" r="3" fill="#10b981" filter="url(#ledGlow)"/>
+    <text x="242" y="88" font-family="Arial, sans-serif" font-size="6" fill="#ffffff">NORMAL</text>
+    
+    <circle cx="235" cy="95" r="3" fill="#6b7280" filter="url(#ledGlow)" opacity="0.5"/>
+    <text x="242" y="98" font-family="Arial, sans-serif" font-size="6" fill="#ffffff">FAULT</text>
+    
+    <!-- SPD Label -->
+    <text x="250" y="65" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#1e40af" font-weight="bold">SURGE PROTECTOR</text>
+    <text x="250" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#3b82f6">Type II • 1000V DC</text>
+  </g>
+  
+  <!-- Grounding System -->
+  <g>
+    <!-- Ground Bus Bar -->
+    <rect x="90" y="120" width="80" height="4" fill="#10b981" rx="1"/>
+    <text x="130" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#059669" font-weight="bold">GROUND BUS</text>
+    
+    <!-- Equipment Grounding Conductor -->
+    <circle cx="140" cy="135" r="6" fill="url(#breakerGradient)" filter="url(#dropShadow)"/>
+    <circle cx="140" cy="135" r="4" fill="#10b981"/>
+    <text x="140" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#ffffff" font-weight="bold">⏚</text>
+  </g>
+  
+  <!-- Warning Labels -->
+  <g>
+    <!-- High Voltage Warning -->
+    <rect x="20" y="20" width="60" height="20" fill="url(#warningStripes)" rx="3" filter="url(#dropShadow)"/>
+    <rect x="22" y="22" width="56" height="16" fill="#fbbf24" rx="2" opacity="0.9"/>
+    <text x="50" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#92400e" font-weight="bold">⚡ DANGER</text>
+    <text x="50" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#92400e" font-weight="bold">HIGH VOLTAGE</text>
+    
+    <!-- Arc Flash Warning -->
+    <rect x="220" y="20" width="60" height="20" fill="#ef4444" rx="3" filter="url(#dropShadow)" opacity="0.9"/>
+    <text x="250" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#ffffff" font-weight="bold">⚠ WARNING</text>
+    <text x="250" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#ffffff" font-weight="bold">ARC FLASH HAZARD</text>
+  </g>
+  
+  <!-- Wiring Connections -->
+  <g stroke="#dc2626" stroke-width="3" fill="none">
+    <!-- Positive DC connections -->
+    <path d="M 55 74 L 95 74 L 95 103"/>
+    <path d="M 110 103 L 110 74 L 115 74"/>
+    <path d="M 130 103 L 130 74 L 135 74"/>
+    <path d="M 150 103 L 150 74 L 155 74"/>
+  </g>
+  
+  <g stroke="#1f2937" stroke-width="3" fill="none">
+    <!-- Negative DC connections -->
+    <path d="M 55 89 L 95 89 L 95 113"/>
+    <path d="M 110 113 L 110 89 L 115 89"/>
+    <path d="M 130 113 L 130 89 L 135 89"/>
+    <path d="M 150 113 L 150 89 L 155 89"/>
+  </g>
+  
+  <!-- Metallic Reflection Effects -->
+  <rect x="80" y="50" width="40" height="20" fill="url(#metallicReflection)" rx="6" opacity="0.5"/>
+  <rect x="220" y="70" width="30" height="15" fill="url(#metallicReflection)" rx="4" opacity="0.5"/>
+  
+  <!-- Ventilation Grilles -->
+  <g opacity="0.6">
+    <rect x="175" y="60" width="2" height="15" fill="#9ca3af" rx="1"/>
+    <rect x="178" y="60" width="2" height="15" fill="#9ca3af" rx="1"/>
+    <rect x="181" y="60" width="2" height="15" fill="#9ca3af" rx="1"/>
+    <rect x="184" y="60" width="2" height="15" fill="#9ca3af" rx="1"/>
+    <rect x="187" y="60" width="2" height="15" fill="#9ca3af" rx="1"/>
+  </g>
+  
+  <!-- System Specifications -->
+  <rect x="90" y="150" width="120" height="25" fill="#ffffff" rx="4" filter="url(#dropShadow)" opacity="0.95"/>
+  <text x="150" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#374151" font-weight="bold">DC Protection System</text>
+  <text x="150" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#6b7280">4-String Combiner • 600V DC • UL Listed</text>
+  
+  <!-- Current Rating Badge -->
+  <rect x="160" y="155" width="25" height="10" fill="#10b981" rx="2" opacity="0.9"/>
+  <text x="172.5" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#ffffff" font-weight="bold">80A MAX</text>
+  
+  <!-- Certification Marks -->
+  <g>
+    <!-- UL Listed -->
+    <circle cx="100" cy="160" r="8" fill="#3b82f6" opacity="0.9"/>
+    <text x="100" y="163" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" fill="#ffffff" font-weight="bold">UL</text>
+    
+    <!-- NEC Compliant -->
+    <circle cx="200" cy="160" r="8" fill="#10b981" opacity="0.9"/>
+    <text x="200" y="163" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#ffffff" font-weight="bold">NEC</text>
+  </g>
+  
+  <!-- Installation Date Label -->
+  <rect x="20" y="155" width="50" height="15" fill="#6b7280" rx="3" opacity="0.9"/>
+  <text x="45" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#ffffff" font-weight="bold">Install Date:</text>
+  <rect x="22" y="167" width="46" height="6" fill="#ffffff" rx="1"/>
+  
+  <!-- Maintenance Schedule -->
+  <rect x="230" y="155" width="50" height="15" fill="#fbbf24" rx="3" opacity="0.9"/>
+  <text x="255" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="7" fill="#92400e" font-weight="bold">Annual Inspect</text>
+  
+  <!-- String Labels -->
+  <g>
+    <text x="102.5" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#374151" font-weight="bold">STR1</text>
+    <text x="122.5" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#374151" font-weight="bold">STR2</text>
+    <text x="142.5" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#374151" font-weight="bold">STR3</text>
+    <text x="162.5" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="5" fill="#374151" font-weight="bold">STR4</text>
+  </g>
+</svg>

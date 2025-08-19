@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <defs>
+    <linearGradient id="solarGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FFA500;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF6B35;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="96" cy="96" r="88" fill="url(#solarGradient)" stroke="#333" stroke-width="4"/>
+  
+  <!-- Solar panel representation -->
+  <rect x="40" y="60" width="112" height="72" rx="8" fill="#1a365d" stroke="#2d3748" stroke-width="2"/>
+  
+  <!-- Solar panel grid lines -->
+  <line x1="96" y1="60" x2="96" y2="132" stroke="#4a5568" stroke-width="1"/>
+  <line x1="40" y1="96" x2="152" y2="96" stroke="#4a5568" stroke-width="1"/>
+  
+  <!-- Solar panel cells -->
+  <rect x="44" y="64" width="48" height="28" fill="#2b6cb0" opacity="0.8"/>
+  <rect x="100" y="64" width="48" height="28" fill="#2b6cb0" opacity="0.8"/>
+  <rect x="44" y="100" width="48" height="28" fill="#2b6cb0" opacity="0.8"/>
+  <rect x="100" y="100" width="48" height="28" fill="#2b6cb0" opacity="0.8"/>
+  
+  <!-- Sun rays -->
+  <g stroke="#FFD700" stroke-width="3" stroke-linecap="round">
+    <line x1="96" y1="20" x2="96" y2="35"/>
+    <line x1="96" y1="157" x2="96" y2="172"/>
+    <line x1="20" y1="96" x2="35" y2="96"/>
+    <line x1="157" y1="96" x2="172" y2="96"/>
+    <line x1="35.8" y1="35.8" x2="46.4" y2="46.4"/>
+    <line x1="145.6" y1="145.6" x2="156.2" y2="156.2"/>
+    <line x1="156.2" y1="35.8" x2="145.6" y2="46.4"/>
+    <line x1="46.4" y1="145.6" x2="35.8" y2="156.2"/>
+  </g>
+</svg>
